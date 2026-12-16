@@ -95,8 +95,17 @@ const strColor = (s) => STRENGTH_COLORS[s] || STRENGTH_COLORS.default;
 const crossColor = (s) => CROSS_COLORS[s] || { ...CROSS_COLORS.default, name: (s||'CROSS').toUpperCase() };
 // Discriminates on session.type ("run" | "strength" | "cross") — never on which
 // plan file the session came from, since the strength plan also carries swims.
+// Cross subtype "other" says nothing on its own, so the method names it
+// ("Elliptical").
+const crossName = (s) => s.subtype === 'other' && s.method ? s.method : s.subtype;
 const sessionColor = (s) => s.type === 'run' ? runColor(s.subtype)
-  : s.type === 'cross' ? crossColor(s.subtype) : strColor(s.subtype);
+  : s.type === 'cross' ? crossColor(crossName(s)) : strColor(s.subtype);
+// The schema has no structured cap on most cross sessions; the coach writes it
+// in the cue ("HR under 147"). Returns null when the cue names none.
+const cueHrCap = (s) => {
+  const m = /\bHR (?:under|below) (\d{2,3})\b/i.exec(s.key_cue || '');
+  return m ? Number(m[1]) : null;
+};
 const sessionIcon = (s) => s.type === 'cross' ? (s.subtype === 'swim' ? 'swim' : 'heart')
   : s.type === 'strength' ? 'dumbbell'
   : s.subtype === 'power_climb' ? 'mountain'
@@ -528,7 +537,7 @@ function HeroWorkout({session, kind, isSecondary, fueling, prePost, workoutLabel
             {color.name}
           </span>
           {kind==='run' && poleTag(session) && <span style={{fontSize:10,color:A.text,fontFamily:MONO,letterSpacing:1}}>+ {poleTag(session)}</span>}
-          {kind==='cross' && session.method && <span style={{fontSize:10,color:A.textDim,fontFamily:MONO,letterSpacing:1}}>{session.method.toUpperCase()}</span>}
+          {kind==='cross' && session.method && crossName(session) !== session.method && <span style={{fontSize:10,color:A.textDim,fontFamily:MONO,letterSpacing:1}}>{session.method.toUpperCase()}</span>}
           <div style={{flex:1}}/>
           <span style={{transform:collapsed?'rotate(0)':'rotate(180deg)',transition:'transform .2s',display:'flex',alignItems:'center'}}>
             <Icon name="down" size={14} color={A.textFaint}/>
@@ -562,7 +571,7 @@ function HeroWorkout({session, kind, isSecondary, fueling, prePost, workoutLabel
           {kind==='cross' && session.hr_cap_bpm == null && (
             <div style={{margin:'0 18px 14px',display:'flex',gap:12,alignItems:'center'}}>
               <div style={{fontSize:9,color:A.textFaint,fontFamily:MONO,letterSpacing:1.2,fontWeight:700}}>HR</div>
-              <div style={{fontSize:12,color:A.textDim,fontFamily:MONO}}>No cap — go by feel</div>
+              <div style={{fontSize:12,color:A.textDim,fontFamily:MONO}}>{cueHrCap(session) ? `Under ${cueHrCap(session)} bpm` : 'No cap — go by feel'}</div>
             </div>
           )}
           {kind==='run' && session.pace_target && (
@@ -1160,7 +1169,9 @@ function DayTimeline({day, plan}) {
   const fueling = day.nutrition?.session_fueling || [];
   const lastEnd = {};   // kind -> end (minutes) of that kind's previous session today
   for (const s of daySessions(day)) {
-    const base = TIMELINE_SLOTS[s.kind] || TIMELINE_SLOTS.strength;
+    const base = s.kind === 'cross' && s.subtype !== 'swim'
+      ? {...TIMELINE_SLOTS.cross, preLabel:'Pre-session fuel', postLabel:'Post-session refuel'}
+      : TIMELINE_SLOTS[s.kind] || TIMELINE_SLOTS.strength;
     // A second session of the same kind (rev 2.16: B2B finisher after the outdoor run)
     // follows the first: its pre-fuel sits in the gap, the session starts
     // CHAIN_GAP_MIN later, and its post-fuel comes right after it ends.
