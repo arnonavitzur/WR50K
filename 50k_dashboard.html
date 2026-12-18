@@ -1000,6 +1000,8 @@ const routinesForDay = (routines, day) => {
       if (m && dow != null && (dow < DOW_IDX[m[1].toLowerCase()] || dow > DOW_IDX[m[2].toLowerCase()])) {
         skip = override.modification;
       }
+      // "Skip this week." (race week) is a whole-week skip, not a modification.
+      if (!skip && override && /^\s*skip\b/i.test(override.modification || '')) skip = override.modification;
       const st = ROUTINE_SKIP_ON_STRENGTH[r.id];
       if (!skip && st && sessions.some(s => s.type === 'strength' && s.subtype === st)) {
         skip = `Skipped today — the ${strColor(st).name.toLowerCase()} strength session covers it.`;
@@ -1016,27 +1018,76 @@ const routinesForDay = (routines, day) => {
 // verify warns when an entry stops matching anything.
 const EXERCISE_IMAGES_URL = './exercise_images.json';
 let exerciseImagesPromise = null;
+const EMPTY_EXERCISE_MAP = {entries:[], lists:[]};
 const loadExerciseImages = () => exerciseImagesPromise || (exerciseImagesPromise =
   fetch(EXERCISE_IMAGES_URL, {cache:'no-cache'})
     .then(r => r.ok ? r.json() : null)
-    .then(d => (d && Array.isArray(d.entries)) ? d.entries : [])
-    .catch(() => []));
+    .then(d => ({
+      entries: (d && Array.isArray(d.entries)) ? d.entries : [],
+      lists: (d && Array.isArray(d.lists)) ? d.lists : [],
+    }))
+    .catch(() => EMPTY_EXERCISE_MAP));
 function useExerciseImages() {
-  const [entries, setEntries] = useState([]);
+  const [map, setMap] = useState(EMPTY_EXERCISE_MAP);
   useEffect(() => {
     let live = true;
-    loadExerciseImages().then(e => { if (live) setEntries(e); });
+    loadExerciseImages().then(m => { if (live) setMap(m); });
     return () => { live = false; };
   }, []);
-  return entries;
+  return map;
 }
-const imagesFor = (entries, name) => {
+const entryFor = (entries, name) => {
   const n = (name || '').toLowerCase();
-  const hit = entries.find(e => (e.match||[]).length && e.match.every(w => n.includes(String(w).toLowerCase())));
-  return hit ? (hit.images || []) : [];
+  return entries.find(e => (e.match||[]).length && e.match.every(w => n.includes(String(w).toLowerCase()))) || null;
 };
+const imagesFor = (entries, name) => (entryFor(entries, name) || {}).images || [];
+
+// exercise_images.json "lists": show several plan routines as ONE routine with
+// the exercises in a fixed order (the source document's), each tagged with its
+// routine's frequency. Kept out of the plan so a coach revision cannot undo it.
+// A per-routine skip or week override stays attached to that routine's
+// exercises. Needs at least two of the listed routines active today.
+const mergeRoutineLists = (active, map) => {
+  let out = active;
+  for (const L of map.lists) {
+    const tags = L.routines || {};
+    const parts = out.filter(a => a.routine.id in tags);
+    if (parts.length < 2) continue;
+    const rank = (ex) => {
+      const e = entryFor(map.entries, ex.name);
+      const i = e ? (L.order || []).indexOf(e.id) : -1;
+      return i < 0 ? 1e6 : i;
+    };
+    const exercises = parts
+      .flatMap((p, pi) => (p.routine.exercises || []).map((ex, i) => ({
+        ...ex, _tag: tags[p.routine.id], _skip: p.skip, _k: pi * 1000 + i,
+      })))
+      .sort((a, b) => (rank(a) - rank(b)) || (a._k - b._k));
+    const live = parts.filter(p => !p.skip);
+    const overrides = parts.filter(p => p.override && !p.skip);
+    const merged = {
+      routine: {
+        id: L.id || parts.map(p => p.routine.id).join('+'),
+        title: L.title || parts[0].routine.title,
+        timing: parts[0].routine.timing,
+        duration_min: (live.length ? live : parts).reduce((s, p) => s + (p.routine.duration_min || 0), 0),
+        exercises,
+        notes: parts.map(p => p.routine.notes).filter(Boolean).join('\n\n'),
+      },
+      override: overrides.length
+        ? {modification: overrides.map(p => `${tags[p.routine.id]}: ${p.override.modification}`).join(' · ')}
+        : null,
+      skip: live.length ? null : parts[0].skip,
+    };
+    const at = out.indexOf(parts[0]);
+    out = out.filter(a => !parts.includes(a));
+    out.splice(Math.min(at, out.length), 0, merged);
+  }
+  return out;
+};
+
 function ExercisePhotos({name}) {
-  const entries = useExerciseImages();
+  const {entries} = useExerciseImages();
   const [big, setBig] = useState(null);
   const imgs = imagesFor(entries, name);
   if (!imgs.length) return null;
@@ -1078,7 +1129,8 @@ function ExercisePhotos({name}) {
 }
 
 function DailyRoutines({routines, day}) {
-  const active = routinesForDay(routines, day);
+  const exerciseMap = useExerciseImages();
+  const active = mergeRoutineLists(routinesForDay(routines, day), exerciseMap);
   if (!active.length) return null;
   const totalMin = active.filter(a => !a.skip).reduce((s,a) => s + (a.routine.duration_min||0), 0);
   return (
@@ -1123,13 +1175,23 @@ function RoutineRow({routine, override, skip, week}) {
       {open && (
         <div style={{borderTop:`1px solid ${A.border}`}}>
           {(routine.exercises||[]).map((ex,i) => (
-            <div key={i} style={{padding:'10px 14px',borderTop:i?`1px solid ${A.border}`:'none'}}>
+            <div key={i} style={{padding:'10px 14px',borderTop:i?`1px solid ${A.border}`:'none',opacity:ex._skip?0.5:1}}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8}}>
-                <div style={{fontSize:12,color:A.text,fontFamily:SANS}}>{ex.name}</div>
+                <div style={{fontSize:12,color:A.text,fontFamily:SANS}}>
+                  {ex._tag && <span style={{fontSize:9,color:A.textFaint,fontFamily:MONO,marginRight:6}}>{i+1}.</span>}{ex.name}
+                </div>
                 <div style={{fontSize:9,color:A.textFaint,fontFamily:MONO,letterSpacing:0.5,flexShrink:0}}>
                   {ex.sets?`${ex.sets}× `:''}{ex.reps||(ex.duration_sec&&`${ex.duration_sec}s`)||''}
                 </div>
               </div>
+              {ex._tag && (
+                <div style={{display:'flex',gap:6,marginTop:4,flexWrap:'wrap'}}>
+                  <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'2px 6px',borderRadius:3,
+                    color:'#4ade80',background:'rgba(74,222,128,0.10)'}}>{ex._tag}</span>
+                  {ex._skip && <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'2px 6px',borderRadius:3,
+                    color:'#ffb020',background:'rgba(255,176,32,0.10)'}}>SKIP TODAY</span>}
+                </div>
+              )}
               {ex.cue && <div style={{fontSize:11,color:A.textDim,marginTop:4,lineHeight:1.4}}>{ex.cue}</div>}
               <ExercisePhotos name={ex.name}/>
             </div>
@@ -1227,7 +1289,8 @@ const ROUTINE_SLOT_TIME = {morning:'06:15', pre_run:'07:45', post_run:'09:45', a
 
 function DayTimeline({day, plan}) {
   const items = [];
-  const routines = routinesForDay(plan.daily_routines, day).filter(a => !a.skip);
+  const exerciseMap = useExerciseImages();
+  const routines = mergeRoutineLists(routinesForDay(plan.daily_routines, day), exerciseMap).filter(a => !a.skip);
   const byTiming = {};
   for (const {routine} of routines) (byTiming[routine.timing] = byTiming[routine.timing] || []).push(routine);
   for (const [timing, rs] of Object.entries(byTiming)) {

@@ -1,5 +1,5 @@
 {
-  "_about": "Exercise photos, matched to plan exercises by name at render time (50k_dashboard.html) so they survive any plan revision. An entry applies to every exercise whose name contains ALL of its 'match' words (case-insensitive). plan_check.py verify warns when an entry matches no exercise in the plan. Edit by hand; no rebuild needed.",
+  "_about": "Exercise photos and routine lists, applied by the app at render time (50k_dashboard.html) so they survive any plan revision. entries: photos for every exercise whose name contains ALL of the entry's 'match' words (case-insensitive). lists: plan routines shown as ONE list in a fixed exercise order - 'routines' maps each routine id to the frequency tag shown next to its exercises, 'order' lists entry ids in the source document's order (exercises matching none go last). plan_check.py verify warns when an entry matches no exercise or a list names a routine the plans no longer have. Edit by hand; no rebuild needed.",
   "source": "Shoulder Routine (Google Doc https://docs.google.com/document/d/10HaEVsINy9NFHQuwGUrDd9fKyrAmINMc3ynDTKGVrDw), exported 2026-12-18",
   "entries": [
     {
@@ -93,6 +93,27 @@
         "exercise_images/shoulder/pnf-d2-2.jpg",
         "exercise_images/shoulder/pnf-d2-3.jpg"
       ]
+    }
+  ],
+  "lists": [
+    {
+      "id": "shoulder",
+      "title": "Shoulder Routine",
+      "routines": {
+        "shoulder_ball_weights": "5 DAYS/WK",
+        "shoulder_maintenance": "7 DAYS/WK"
+      },
+      "order": [
+        "lower-trap-y",
+        "middle-trap-t",
+        "prone-extension",
+        "er-retraction",
+        "flexion-serratus",
+        "scapular-clock",
+        "er-abduction",
+        "pnf-d2"
+      ],
+      "source": "Shoulder Routine Google Doc order, exercises 1-8"
     }
   ]
 }
