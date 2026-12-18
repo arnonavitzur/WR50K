@@ -39,8 +39,14 @@
   ::-webkit-scrollbar { display: none; }
   * { scrollbar-width: none; }
   @keyframes wr-spin { to { transform: rotate(360deg); } }
+  @keyframes wr-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes wr-slide { from { transform: translateX(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes wr-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; } }
   @media (prefers-reduced-motion: reduce) {
     @keyframes wr-spin { to { transform: none; } }
+    @keyframes wr-pop { to { transform: none; } }
+    @keyframes wr-slide { to { transform: none; } }
+    @keyframes wr-fall { to { opacity: 0; } }
   }
 </style>
 </head>
@@ -230,6 +236,9 @@ function Icon({name, size=16, color='currentColor', stroke=2}) {
     case 'swim': return <svg {...s} viewBox="0 0 24 24"><circle cx="16" cy="6" r="2"/><path d="M4 12l5-3 3 3 3-2"/><path d="M2 17c2 1.3 3.3 1.3 5 0s3.3-1.3 5 0 3.3 1.3 5 0 3.3-1.3 5 0"/></svg>;
     case 'flag': return <svg {...s} viewBox="0 0 24 24"><path d="M5 22V3"/><path d="M5 4h13l-3 4 3 4H5"/></svg>;
     case 'trend': return <svg {...s} viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-5 3 3 6-8"/><circle cx="20" cy="6" r="1.6" fill={color} stroke="none"/><circle cx="11" cy="11" r="1.6" fill={color} stroke="none"/></svg>;
+    case 'check': return <svg {...s} viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>;
+    case 'x': return <svg {...s} viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>;
+    case 'play': return <svg {...s} viewBox="0 0 24 24" style={{...s, fill: color, stroke: 'none'}}><path d="M7 4.5v15l13-7.5z"/></svg>;
     default: return null;
   }
 }
@@ -238,6 +247,8 @@ function Icon({name, size=16, color='currentColor', stroke=2}) {
 function DayStrip({dates, selected, onSelect, plan}) {
   const ref = useRef(null);
   const today = todayIso();
+  const log = useRoutineLog();
+  const exerciseMap = useExerciseImages();
   useEffect(() => {
     if (!ref.current) return;
     const el = ref.current.querySelector(`[data-day="${selected}"]`);
@@ -251,6 +262,7 @@ function DayStrip({dates, selected, onSelect, plan}) {
         const isToday = d === today;
         const dots = daySessions(day).map(s => sessionColor(s).hue);
         if (!dots.length) dots.push(A.textFaint);
+        const routinesDone = d <= today && dayRoutineStatus(log, d, activeRoutinesFor(plan, exerciseMap, d)).complete;
         return (
           <button key={d} data-day={d} onClick={()=>onSelect(d)} style={{
             flex:'0 0 auto', minWidth:54, height:72, padding:'8px 6px',
@@ -268,6 +280,7 @@ function DayStrip({dates, selected, onSelect, plan}) {
             </span>
             <span style={{display:'flex',gap:3,alignItems:'center',height:6}}>
               {dots.map((c,i) => <span key={i} style={{width:6,height:6,borderRadius:3,background:c}}/>)}
+              {routinesDone && <span title="All routines done" style={{marginLeft:1}}><Icon name="check" size={9} color="#4ade80" stroke={3.5}/></span>}
             </span>
           </button>
         );
@@ -1086,7 +1099,7 @@ const mergeRoutineLists = (active, map) => {
   return out;
 };
 
-function ExercisePhotos({name}) {
+function ExercisePhotos({name, height = 72}) {
   const {entries} = useExerciseImages();
   const [big, setBig] = useState(null);
   const imgs = imagesFor(entries, name);
@@ -1099,7 +1112,7 @@ function ExercisePhotos({name}) {
             padding:0,border:`1px solid ${A.border}`,borderRadius:8,background:'#fff',
             flexShrink:0,cursor:'zoom-in',overflow:'hidden',WebkitTapHighlightColor:'transparent',
           }}>
-            <img src={src} alt="" loading="lazy" style={{display:'block',height:72,width:'auto'}}/>
+            <img src={src} alt="" loading="lazy" style={{display:'block',height,width:'auto'}}/>
           </button>
         ))}
       </div>
@@ -1128,39 +1141,572 @@ function ExercisePhotos({name}) {
   );
 }
 
-function DailyRoutines({routines, day}) {
+// ── Routine log (completion, streaks) ─────────────────────────
+// Per device, in localStorage: {date: {routineId: {exerciseName: setsDone}}}.
+// Keyed by exercise NAME so a coach revision that reorders exercises keeps the
+// day's progress. Merged lists (exercise_images.json "lists") log under the
+// list id, so a day's log follows what the card shows.
+const ROUTINE_LOG_KEY = 'routine-log-v1';
+const routineLog = (() => {
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem(ROUTINE_LOG_KEY) || '{}') || {}; } catch (e) { data = {}; }
+  const subs = new Set();
+  return {
+    get: () => data,
+    subscribe: (f) => { subs.add(f); return () => subs.delete(f); },
+    set(date, rid, name, n) {
+      const r = {...(data[date]?.[rid] || {})};
+      if (n > 0) r[name] = n; else delete r[name];
+      data = {...data, [date]: {...(data[date] || {}), [rid]: r}};
+      try { localStorage.setItem(ROUTINE_LOG_KEY, JSON.stringify(data)); } catch (e) {}
+      subs.forEach(f => f());
+    },
+  };
+})();
+const useRoutineLog = () => React.useSyncExternalStore(routineLog.subscribe, routineLog.get);
+
+const exSetsTarget = (ex) => Math.max(1, Number(ex.sets) || 1);
+const exSetsDone = (log, date, rid, ex) => log[date]?.[rid]?.[ex.name] || 0;
+const exDone = (log, date, rid, ex) => exSetsDone(log, date, rid, ex) >= exSetsTarget(ex);
+// An exercise tagged "5 DAYS/WK" (a merged list) is not a daily must: it never
+// blocks a complete day, and is counted against its weekly target instead.
+const exFlexDays = (ex) => {
+  const m = /(\d+)\s*DAYS?\s*\/\s*WK/i.exec(ex._tag || '');
+  return m && Number(m[1]) < 7 ? Number(m[1]) : 0;
+};
+const liveExercises = (routine) => (routine.exercises || []).filter(ex => !ex._skip);
+const routineProgress = (log, date, routine) => {
+  const live = liveExercises(routine);
+  const req = live.some(ex => !exFlexDays(ex)) ? live.filter(ex => !exFlexDays(ex)) : live;
+  const flex = live.filter(ex => !req.includes(ex));
+  const done = req.filter(ex => exDone(log, date, routine.id, ex)).length;
+  return {
+    done, total: req.length,
+    flexDone: flex.filter(ex => exDone(log, date, routine.id, ex)).length, flexTotal: flex.length,
+    complete: req.length > 0 && done === req.length,
+    started: live.some(ex => exSetsDone(log, date, routine.id, ex) > 0),
+  };
+};
+const dayRoutineStatus = (log, date, active) => {
+  const per = active.filter(a => !a.skip).map(a => routineProgress(log, date, a.routine));
+  const done = per.filter(p => p.complete).length;
+  return {
+    done, total: per.length, complete: per.length > 0 && done === per.length,
+    exDone: per.reduce((s, p) => s + p.done, 0), exTotal: per.reduce((s, p) => s + p.total, 0),
+  };
+};
+const activeRoutinesFor = (plan, map, date) =>
+  plan.days[date] ? mergeRoutineLists(routinesForDay(plan.daily_routines, plan.days[date]), map) : [];
+const isoAdd = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+// Consecutive complete days ending today, or yesterday while today is still
+// open. A day with nothing to do (every routine skipped) neither counts nor breaks it.
+const routineStreak = (plan, map, log, ref) => {
+  let d = ref, n = 0;
+  if (!dayRoutineStatus(log, d, activeRoutinesFor(plan, map, d)).complete) d = isoAdd(d, -1);
+  while (plan.days[d]) {
+    const st = dayRoutineStatus(log, d, activeRoutinesFor(plan, map, d));
+    if (st.total && !st.complete) break;
+    if (st.complete) n++;
+    d = isoAdd(d, -1);
+  }
+  return n;
+};
+const weekDates = (plan, week) => Object.keys(plan.days).sort().filter(d => plan.days[d].week_number === week);
+// Days this week on which every flex exercise of a tag was done: [{tag, days, target}].
+const flexWeek = (plan, map, log, week) => {
+  const out = {};
+  for (const d of weekDates(plan, week)) {
+    for (const a of activeRoutinesFor(plan, map, d)) {
+      if (a.skip) continue;
+      const byTag = {};
+      for (const ex of liveExercises(a.routine)) {
+        const n = exFlexDays(ex);
+        if (n) (byTag[ex._tag] = byTag[ex._tag] || {target: n, exs: []}).exs.push(ex);
+      }
+      for (const [tag, g] of Object.entries(byTag)) {
+        const o = out[tag] = out[tag] || {tag, target: g.target, days: 0, title: a.routine.title};
+        if (g.exs.every(ex => exDone(log, d, a.routine.id, ex))) o.days++;
+      }
+    }
+  }
+  return Object.values(out);
+};
+
+const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+let audioCtx = null;
+const unlockAudio = () => {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+};
+const beep = (freq = 880, ms = 160) => {
+  try {
+    if (!audioCtx) return;
+    const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(audioCtx.destination);
+    g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+    o.start(t); o.stop(t + ms / 1000);
+  } catch (e) {}
+};
+
+const GREEN = '#4ade80';
+const prescription = (ex) => {
+  const amt = ex.reps ? `${ex.reps}` : ex.duration_sec ? `${ex.duration_sec}s` : '';
+  return `${ex.sets ? `${ex.sets} × ` : ''}${amt}`.trim();
+};
+const sideLabel = (s) => s === 'alternating' ? 'EACH SIDE' : s === 'right' ? 'RIGHT' : s === 'left' ? 'LEFT' : null;
+
+function ProgressRing({done, total, size = 36, stroke = 3, complete, children}) {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, f = total ? Math.min(1, done / total) : 0;
+  return (
+    <div style={{position:'relative',width:size,height:size,flexShrink:0}}>
+      <svg width={size} height={size} style={{display:'block',transform:'rotate(-90deg)'}}>
+        <circle cx={size/2} cy={size/2} r={r} fill={complete ? GREEN : 'none'} stroke={complete ? GREEN : 'rgba(255,255,255,0.10)'} strokeWidth={stroke}/>
+        {!complete && <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={GREEN} strokeWidth={stroke} strokeLinecap="round"
+          strokeDasharray={c} strokeDashoffset={c * (1 - f)} style={{transition:'stroke-dashoffset .45s ease', opacity: f ? 1 : 0}}/>}
+      </svg>
+      <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center'}}>
+        {complete ? <Icon name="check" size={Math.round(size * 0.45)} color="#000" stroke={3}/> : children}
+      </div>
+    </div>
+  );
+}
+
+// Day progress, streak, this week's days and the flex (5 days/wk) counters.
+// Shared by the Routines card and the Focus-tab card.
+function RoutineSummary({plan, day, active, log, map}) {
+  const st = dayRoutineStatus(log, day.date, active);
+  const today = todayIso();
+  const streak = routineStreak(plan, map, log, today);
+  const week = weekDates(plan, day.week_number);
+  const flex = flexWeek(plan, map, log, day.week_number);
+  const pct = st.exTotal ? st.exDone / st.exTotal : 0;
+  return (
+    <div>
+      <div style={{display:'flex',alignItems:'baseline',gap:8,marginBottom:8}}>
+        <span style={{fontSize:30,fontWeight:800,color:st.complete?GREEN:A.text,fontFamily:DISPLAY,letterSpacing:-1,lineHeight:1}}>{st.done}<span style={{color:A.textFaint}}>/{st.total}</span></span>
+        <span style={{fontSize:11,color:A.textDim,fontFamily:MONO,letterSpacing:0.6}}>ROUTINES · {st.exDone}/{st.exTotal} EXERCISES</span>
+        <div style={{flex:1}}/>
+        {streak > 0 && (
+          <span title="Days in a row with every routine done" style={{display:'flex',alignItems:'center',gap:4,padding:'4px 8px',borderRadius:100,
+            background:'rgba(255,176,32,0.12)',color:'#ffb020',fontFamily:MONO,fontSize:11,fontWeight:700}}>
+            <Icon name="flame" size={12} color="#ffb020"/>{streak}
+          </span>
+        )}
+      </div>
+      <div style={{height:6,borderRadius:3,background:'rgba(255,255,255,0.07)',overflow:'hidden',marginBottom:12}}>
+        <div style={{height:'100%',width:`${pct*100}%`,background:GREEN,borderRadius:3,transition:'width .45s ease'}}/>
+      </div>
+      {st.complete && (
+        <div style={{display:'flex',alignItems:'center',gap:8,padding:'9px 12px',borderRadius:10,marginBottom:12,
+          background:'linear-gradient(135deg,rgba(74,222,128,0.16),rgba(74,222,128,0.04))',border:'1px solid rgba(74,222,128,0.35)',animation:'wr-pop .4s ease'}}>
+          <Icon name="check" size={14} color={GREEN} stroke={3}/>
+          <span style={{fontSize:12,color:A.text,fontWeight:600}}>{day.date === today ? 'Every routine done today.' : 'Every routine done.'}</span>
+          {streak > 1 && day.date === today && <span style={{fontSize:11,color:'#ffb020',fontFamily:MONO,marginLeft:'auto'}}>{streak} DAYS IN A ROW</span>}
+        </div>
+      )}
+      <div style={{display:'flex',gap:4}}>
+        {week.map(d => {
+          const s = dayRoutineStatus(log, d, activeRoutinesFor(plan, map, d));
+          const isSel = d === day.date;
+          return (
+            <div key={d} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
+              <ProgressRing done={s.exDone} total={s.exTotal} size={24} stroke={2.5} complete={s.complete}/>
+              <span style={{fontSize:8,fontFamily:MONO,letterSpacing:0.6,fontWeight:700,
+                color:isSel?A.text:d===today?A.textDim:A.textFaint}}>{dayShort(d).slice(0,2)}</span>
+            </div>
+          );
+        })}
+      </div>
+      {flex.map(f => (
+        <div key={f.tag} style={{marginTop:10,fontSize:10,color:A.textDim,fontFamily:MONO,letterSpacing:0.5,display:'flex',alignItems:'center',gap:6}}>
+          <span style={{color:GREEN,fontWeight:700}}>{f.tag}</span>
+          <span>{f.title} part:</span>
+          <span style={{color:f.days>=f.target?GREEN:A.text,fontWeight:700}}>{f.days}/{f.target} this week</span>
+          {f.days >= f.target && <Icon name="check" size={10} color={GREEN} stroke={3}/>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Count-down for timed holds. One set = [get ready] hold [switch] hold, the
+// second hold only for alternating-side exercises; the set is logged at the end.
+function HoldTimer({ex, onSetDone, disabled}) {
+  const sides = ex.side === 'alternating' ? ['LEFT', 'RIGHT'] : [null];
+  const segs = [{label:'GET READY', sec:3, rest:true}];
+  sides.forEach((s, i) => {
+    if (i) segs.push({label:'SWITCH SIDES', sec:5, rest:true});
+    segs.push({label: s ? `HOLD · ${s}` : 'HOLD', sec: ex.duration_sec});
+  });
+  const [run, setRun] = useState(null); // {seg, endAt}
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!run) return;
+    const t = setInterval(() => {
+      const left = run.endAt - Date.now();
+      if (left <= 0) {
+        const next = run.seg + 1;
+        if (next < segs.length) {
+          beep(segs[next].rest ? 520 : 880); buzz(60);
+          setRun({seg: next, endAt: Date.now() + segs[next].sec * 1000});
+        } else {
+          beep(1040, 300); buzz([60, 40, 120]);
+          setRun(null); onSetDone();
+        }
+      } else tick(n => n + 1);
+    }, 100);
+    return () => clearInterval(t);
+  }, [run]);
+  const seg = run ? segs[run.seg] : null;
+  const left = run ? Math.max(0, Math.ceil((run.endAt - Date.now()) / 1000)) : ex.duration_sec;
+  const frac = run ? Math.max(0, (run.endAt - Date.now()) / (seg.sec * 1000)) : 1;
+  const size = 150, r = 68, c = 2 * Math.PI * r;
+  const col = seg?.rest ? '#ffb020' : GREEN;
+  return (
+    <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:10,margin:'6px 0 4px'}}>
+      <div style={{position:'relative',width:size,height:size}}>
+        <svg width={size} height={size} style={{transform:'rotate(-90deg)'}}>
+          <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={8}/>
+          <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={col} strokeWidth={8} strokeLinecap="round"
+            strokeDasharray={c} strokeDashoffset={c * (1 - frac)}/>
+        </svg>
+        <div style={{position:'absolute',inset:0,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
+          <div style={{fontSize:44,fontWeight:800,fontFamily:DISPLAY,color:A.text,letterSpacing:-1.5,lineHeight:1}}>{left}</div>
+          <div style={{fontSize:9,fontFamily:MONO,letterSpacing:1.2,fontWeight:700,color:seg?col:A.textFaint,marginTop:4}}>
+            {seg ? seg.label : sides[1] ? 'SEC EACH SIDE' : 'SECONDS'}
+          </div>
+        </div>
+      </div>
+      <button disabled={disabled} onClick={() => {
+        if (run) { setRun(null); return; }
+        unlockAudio(); beep(520, 80);
+        setRun({seg: 0, endAt: Date.now() + segs[0].sec * 1000});
+      }} style={{
+        padding:'10px 22px',borderRadius:100,border:`1px solid ${run?A.borderStrong:'rgba(74,222,128,0.5)'}`,
+        background:run?'transparent':'rgba(74,222,128,0.12)',color:run?A.textDim:GREEN,fontFamily:MONO,fontSize:11,
+        fontWeight:700,letterSpacing:1.2,cursor:'pointer',opacity:disabled?0.4:1,display:'flex',alignItems:'center',gap:6,
+      }}>
+        {run ? 'STOP' : <><Icon name="play" size={12} color={GREEN}/>START TIMER</>}
+      </button>
+    </div>
+  );
+}
+
+function Confetti() {
+  const pieces = useMemo(() => Array.from({length: 36}, (_, i) => ({
+    left: Math.random() * 100, delay: Math.random() * 0.6, dur: 1.6 + Math.random() * 1.2,
+    color: ['#4ade80', '#ffb020', '#ff5a3c', '#60a5fa', '#c084fc', '#facc15'][i % 6],
+    w: 6 + Math.random() * 5, rot: Math.random() * 360,
+  })), []);
+  return (
+    <div aria-hidden="true" style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none'}}>
+      {pieces.map((p, i) => (
+        <span key={i} style={{position:'absolute',top:-20,left:`${p.left}%`,width:p.w,height:p.w*0.45,background:p.color,borderRadius:1,
+          transform:`rotate(${p.rot}deg)`,animation:`wr-fall ${p.dur}s ${p.delay}s ease-in forwards`}}/>
+      ))}
+    </div>
+  );
+}
+
+// Full-screen guided flow: one exercise at a time, sets ticked off (or timed),
+// auto-advance when an exercise is done, a finish screen with the day's tally.
+function RoutineRunner({plan, map, date, active, routineId, onStart, onClose}) {
+  const log = useRoutineLog();
+  const entry = active.find(a => a.routine.id === routineId);
+  const routine = entry?.routine;
+  const live = routine ? liveExercises(routine) : [];
+  const firstOpen = (l) => live.findIndex(ex => !exDone(l, date, routineId, ex));
+  const [idx, setIdx] = useState(() => Math.max(0, firstOpen(log)));
+  const [finished, setFinished] = useState(false);
+  const [flash, setFlash] = useState(false);
+  const flashTimer = useRef(null);
+
+  // Keep the screen on while exercising (Screen Wake Lock, where supported).
+  useEffect(() => {
+    let lock = null, gone = false;
+    const get = () => navigator.wakeLock?.request('screen').then(l => { if (gone) l.release(); else lock = l; }).catch(() => {});
+    get();
+    const vis = () => { if (document.visibilityState === 'visible') get(); };
+    document.addEventListener('visibilitychange', vis);
+    return () => { gone = true; lock?.release?.(); document.removeEventListener('visibilitychange', vis); clearTimeout(flashTimer.current); };
+  }, []);
+
+  if (!routine || !live.length) return null;
+  const ex = live[Math.min(idx, live.length - 1)];
+  const target = exSetsTarget(ex);
+  const setsDone = exSetsDone(log, date, routineId, ex);
+  const isDone = setsDone >= target;
+
+  const advance = () => {
+    const l = routineLog.get();
+    const nxt = live.findIndex((e, i) => i > idx && !exDone(l, date, routineId, e));
+    // Back to an open daily exercise that was skipped; optional (flex) ones stay skipped.
+    const any = live.findIndex(e => !exFlexDays(e) && !exDone(l, date, routineId, e));
+    if (nxt >= 0) setIdx(nxt);
+    else if (any >= 0 && any !== idx) setIdx(any);
+    else setFinished(true);
+  };
+  const logSet = () => {
+    if (flash) return;
+    const n = Math.min(target, exSetsDone(routineLog.get(), date, routineId, ex) + 1);
+    routineLog.set(date, routineId, ex.name, n);
+    if (n >= target) {
+      buzz([40, 40, 90]);
+      setFlash(true);
+      flashTimer.current = setTimeout(() => { setFlash(false); advance(); }, 750);
+    } else buzz(30);
+  };
+  const skip = () => { if (idx < live.length - 1) setIdx(idx + 1); else setFinished(true); };
+
+  const prog = routineProgress(log, date, routine);
+  const day = dayRoutineStatus(log, date, active);
+  const nextUp = active.find(a => !a.skip && a.routine.id !== routineId && !routineProgress(log, date, a.routine).complete);
+  const btn = (primary) => ({
+    flex: primary ? 2 : 1, height:52, borderRadius:14, cursor:'pointer', fontFamily:SANS, fontSize:15, fontWeight:700,
+    border: primary ? 'none' : `1px solid ${A.borderStrong}`, background: primary ? GREEN : 'transparent',
+    color: primary ? '#000' : A.text, WebkitTapHighlightColor:'transparent',
+    display:'flex',alignItems:'center',justifyContent:'center',gap:8,
+  });
+
+  return ReactDOM.createPortal(
+    <div role="dialog" aria-label={routine.title} style={{position:'fixed',inset:0,zIndex:900,background:A.bg,color:A.text,fontFamily:SANS,
+      display:'flex',flexDirection:'column',paddingTop:'env(safe-area-inset-top)'}}>
+      {/* header */}
+      <div style={{padding:'12px 16px 10px',display:'flex',alignItems:'center',gap:10}}>
+        <button onClick={onClose} aria-label="Close" style={{width:36,height:36,borderRadius:10,background:A.surface2,border:`1px solid ${A.border}`,
+          display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',padding:0}}>
+          <Icon name="x" size={16} color={A.text}/>
+        </button>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{fontSize:10,color:GREEN,fontFamily:MONO,letterSpacing:1.4,fontWeight:700}}>{(routine.timing||'').toUpperCase().replace('_',' ')} ROUTINE</div>
+          <div style={{fontSize:16,fontWeight:700,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{routine.title}</div>
+        </div>
+        {!finished && <div style={{fontSize:12,fontFamily:MONO,color:A.textDim,fontWeight:700}}>{idx + 1}<span style={{color:A.textFaint}}>/{live.length}</span></div>}
+      </div>
+      <div style={{display:'flex',gap:3,padding:'0 16px 12px'}}>
+        {live.map((e, i) => {
+          const d = exDone(log, date, routineId, e);
+          const part = !d && exSetsDone(log, date, routineId, e) > 0;
+          return <button key={e.name} onClick={() => { setFinished(false); setIdx(i); }} aria-label={`Exercise ${i+1}`} style={{
+            flex:1,height:i === idx && !finished ? 6 : 4,padding:0,border:'none',borderRadius:3,cursor:'pointer',alignSelf:'center',
+            background: d ? GREEN : part ? 'rgba(74,222,128,0.45)' : i === idx && !finished ? A.textDim : 'rgba(255,255,255,0.12)',
+            opacity: exFlexDays(e) && !d ? 0.6 : 1, transition:'all .25s'}}/>;
+        })}
+      </div>
+
+      {finished ? (
+        <div style={{flex:1,overflowY:'auto',position:'relative',display:'flex',flexDirection:'column',alignItems:'center',padding:'24px 20px',textAlign:'center'}}>
+          {day.complete && <Confetti/>}
+          <div style={{animation:'wr-pop .5s ease',marginTop:12}}>
+            <ProgressRing done={prog.done} total={prog.total} size={96} stroke={6} complete={prog.complete}>
+              <span style={{fontSize:20,fontWeight:800,fontFamily:MONO}}>{prog.done}/{prog.total}</span>
+            </ProgressRing>
+          </div>
+          <div style={{fontSize:11,color:GREEN,fontFamily:MONO,letterSpacing:1.6,fontWeight:700,marginTop:18}}>
+            {prog.complete ? 'ROUTINE COMPLETE' : 'ROUTINE PAUSED'}
+          </div>
+          <div style={{fontSize:26,fontWeight:800,fontFamily:DISPLAY,letterSpacing:-0.6,marginTop:4}}>{routine.title}</div>
+          <div style={{fontSize:13,color:A.textDim,marginTop:6}}>
+            {prog.complete
+              ? `${prog.total} exercises${prog.flexTotal ? ` + ${prog.flexDone}/${prog.flexTotal} of the ${live.find(e=>exFlexDays(e))?._tag.toLowerCase()} set` : ''} · ${routine.duration_min} min`
+              : `${prog.total - prog.done} exercise${prog.total - prog.done === 1 ? '' : 's'} still open — your progress is saved.`}
+          </div>
+          <div style={{width:'100%',maxWidth:360,marginTop:26,padding:16,borderRadius:16,background:A.surface,border:`1px solid ${day.complete?'rgba(74,222,128,0.4)':A.border}`,textAlign:'left'}}>
+            <RoutineSummary plan={plan} day={plan.days[date]} active={active} log={log} map={map}/>
+          </div>
+          {day.complete && (
+            <div style={{fontSize:15,fontWeight:700,marginTop:18,animation:'wr-pop .6s ease'}}>
+              All of today's routines are done. 🎉
+            </div>
+          )}
+        </div>
+      ) : (
+        <div key={ex.name} style={{flex:1,overflowY:'auto',padding:'8px 20px 20px',animation:'wr-slide .25s ease'}}>
+          <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:10}}>
+            {ex._tag && <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'3px 7px',borderRadius:4,color:GREEN,background:'rgba(74,222,128,0.10)'}}>{ex._tag}{exFlexDays(ex) ? ' · OPTIONAL TODAY' : ''}</span>}
+            {ex.load && <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'3px 7px',borderRadius:4,color:A.textDim,background:'rgba(255,255,255,0.06)'}}>{String(ex.load).toUpperCase()}</span>}
+            {sideLabel(ex.side) && <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'3px 7px',borderRadius:4,color:A.textDim,background:'rgba(255,255,255,0.06)'}}>{sideLabel(ex.side)}</span>}
+          </div>
+          <div style={{fontSize:24,fontWeight:800,fontFamily:DISPLAY,letterSpacing:-0.6,lineHeight:1.15}}>{ex.name}</div>
+          <div style={{fontSize:15,color:GREEN,fontFamily:MONO,fontWeight:700,marginTop:6}}>{prescription(ex)}</div>
+          {ex.cue && <div style={{fontSize:14,color:A.textDim,lineHeight:1.5,marginTop:12}}>{ex.cue}</div>}
+          {(ex.notes || ex.progression_note) && (
+            <div style={{fontSize:12,color:A.textFaint,lineHeight:1.5,marginTop:8,fontStyle:'italic'}}>{[ex.notes, ex.progression_note].filter(Boolean).join(' ')}</div>
+          )}
+          <ExercisePhotos name={ex.name} height={130}/>
+
+          {ex.duration_sec && !ex.reps && <HoldTimer ex={ex} disabled={isDone || flash} onSetDone={logSet}/>}
+
+          {/* set tracker */}
+          <div style={{marginTop:20}}>
+            <div style={{fontSize:10,color:A.textFaint,fontFamily:MONO,letterSpacing:1.2,fontWeight:700,marginBottom:8}}>
+              SETS · {Math.min(setsDone, target)}/{target}
+            </div>
+            <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+              {Array.from({length: target}, (_, i) => {
+                const on = i < setsDone;
+                return (
+                  <button key={i} aria-label={`Set ${i+1}${on ? ' done' : ''}`}
+                    onClick={() => { routineLog.set(date, routineId, ex.name, on && i === setsDone - 1 ? i : i + 1); buzz(20); }}
+                    style={{width:44,height:44,borderRadius:22,cursor:'pointer',padding:0,
+                      border:`2px solid ${on?GREEN:A.borderStrong}`,background:on?GREEN:'transparent',
+                      display:'flex',alignItems:'center',justifyContent:'center',transition:'all .2s',
+                      color:on?'#000':A.textDim,fontFamily:MONO,fontWeight:700,fontSize:13}}>
+                    {on ? <Icon name="check" size={18} color="#000" stroke={3}/> : i + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          {flash && (
+            <div style={{position:'fixed',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none',zIndex:5}}>
+              <div style={{padding:'18px 26px',borderRadius:20,background:'rgba(10,30,18,0.94)',border:'1px solid rgba(74,222,128,0.5)',
+                display:'flex',flexDirection:'column',alignItems:'center',gap:8,animation:'wr-pop .35s ease'}}>
+                <ProgressRing done={1} total={1} size={52} complete/>
+                <div style={{fontSize:12,fontFamily:MONO,letterSpacing:1.4,fontWeight:700,color:GREEN}}>EXERCISE DONE</div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* footer */}
+      <div style={{padding:'12px 16px',paddingBottom:'calc(12px + env(safe-area-inset-bottom))',borderTop:`1px solid ${A.border}`,display:'flex',gap:10}}>
+        {finished ? (
+          prog.complete ? (
+            nextUp ? <>
+              <button onClick={onClose} style={btn(false)}>Done</button>
+              <button onClick={() => onStart(nextUp.routine.id)} style={btn(true)}>
+                <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>Next: {nextUp.routine.title}</span>
+              </button>
+            </> : <button onClick={onClose} style={btn(true)}>Done</button>
+          ) : <>
+            <button onClick={onClose} style={btn(false)}>Later</button>
+            <button onClick={() => { setIdx(Math.max(0, firstOpen(log))); setFinished(false); }} style={btn(true)}>Finish the rest</button>
+          </>
+        ) : <>
+          <button onClick={skip} style={btn(false)}>{isDone ? 'Next' : 'Skip'}</button>
+          {isDone
+            ? <button onClick={advance} style={btn(true)}><Icon name="check" size={16} color="#000" stroke={3}/>Done · continue</button>
+            : <button onClick={logSet} style={btn(true)}>
+                {target > 1 ? `Set ${setsDone + 1} of ${target} done` : 'Done'}
+              </button>}
+        </>}
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+function StartButton({progress, onClick}) {
+  const label = progress.complete ? 'REDO' : progress.started ? 'CONTINUE' : 'START';
+  return (
+    <button onClick={e => { e.stopPropagation(); onClick(); }} style={{
+      flexShrink:0,height:32,padding:'0 12px',borderRadius:100,cursor:'pointer',
+      border: progress.complete ? `1px solid ${A.border}` : 'none',
+      background: progress.complete ? 'transparent' : GREEN, color: progress.complete ? A.textFaint : '#000',
+      fontFamily:MONO,fontSize:10,fontWeight:700,letterSpacing:1.1,display:'flex',alignItems:'center',gap:5,
+      WebkitTapHighlightColor:'transparent',
+    }}>
+      {!progress.complete && <Icon name="play" size={10} color="#000"/>}{label}
+    </button>
+  );
+}
+
+function DailyRoutines({plan, day}) {
   const exerciseMap = useExerciseImages();
-  const active = mergeRoutineLists(routinesForDay(routines, day), exerciseMap);
+  const log = useRoutineLog();
+  const [runId, setRunId] = useState(null);
+  const active = mergeRoutineLists(routinesForDay(plan.daily_routines, day), exerciseMap);
   if (!active.length) return null;
   const totalMin = active.filter(a => !a.skip).reduce((s,a) => s + (a.routine.duration_min||0), 0);
   return (
     <div style={{background:A.surface,borderRadius:20,padding:18,border:`1px solid ${A.border}`}}>
       <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:14}}>
-        <Icon name="stretch" size={16} color="#4ade80"/>
-        <span style={{padding:'3px 8px',borderRadius:4,fontSize:10,fontWeight:700,letterSpacing:1.4,color:'#4ade80',background:'rgba(74,222,128,0.12)',fontFamily:MONO}}>DAILY ROUTINES</span>
+        <Icon name="stretch" size={16} color={GREEN}/>
+        <span style={{padding:'3px 8px',borderRadius:4,fontSize:10,fontWeight:700,letterSpacing:1.4,color:GREEN,background:'rgba(74,222,128,0.12)',fontFamily:MONO}}>DAILY ROUTINES</span>
         <span style={{fontSize:10,color:A.textFaint,fontFamily:MONO,letterSpacing:0.5}}>{totalMin} MIN</span>
       </div>
-      {active.map(a => <RoutineRow key={a.routine.id} routine={a.routine} override={a.override} skip={a.skip} week={day.week_number}/>)}
+      <div style={{marginBottom:16}}>
+        <RoutineSummary plan={plan} day={day} active={active} log={log} map={exerciseMap}/>
+      </div>
+      {active.map(a => <RoutineRow key={a.routine.id} routine={a.routine} override={a.override} skip={a.skip}
+        week={day.week_number} date={day.date} log={log} onStart={() => setRunId(a.routine.id)}/>)}
+      {runId && <RoutineRunner key={runId} plan={plan} map={exerciseMap} date={day.date} active={active}
+        routineId={runId} onStart={setRunId} onClose={() => setRunId(null)}/>}
     </div>
   );
 }
 
-function RoutineRow({routine, override, skip, week}) {
-  const [open, setOpen] = useState(false);
+// Focus tab: the day's routine tally and the next one to do, one tap to start.
+function RoutinesMinimal({plan, day, onOpen}) {
+  const exerciseMap = useExerciseImages();
+  const log = useRoutineLog();
+  const [runId, setRunId] = useState(null);
+  const active = mergeRoutineLists(routinesForDay(plan.daily_routines, day), exerciseMap);
+  const live = active.filter(a => !a.skip);
+  if (!live.length) return null;
+  const next = live.find(a => !routineProgress(log, day.date, a.routine).complete);
+  const nextProg = next && routineProgress(log, day.date, next.routine);
   return (
-    <div style={{borderRadius:12,background:'rgba(255,255,255,0.02)',border:`1px solid ${A.border}`,overflow:'hidden',marginBottom:8,opacity:skip?0.55:1}}>
-      <button onClick={()=>setOpen(o=>!o)} style={{
-        width:'100%',padding:'12px 14px',background:'transparent',border:'none',
-        display:'flex',alignItems:'center',gap:10,cursor:'pointer',
-        WebkitTapHighlightColor:'transparent',
-      }}>
-        <div style={{width:36,height:36,borderRadius:10,background:'rgba(74,222,128,0.08)',border:'1px solid rgba(74,222,128,0.18)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-          <span style={{fontSize:11,color:'#4ade80',fontWeight:700,fontFamily:MONO}}>{routine.duration_min}'</span>
+    <div onClick={onOpen} role="button" tabIndex={0}
+      onKeyDown={e => { if (e.target === e.currentTarget && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); onOpen(); } }}
+      style={{background:`color-mix(in srgb, ${GREEN} 6%, ${A.surface})`,borderRadius:20,overflow:'hidden',cursor:'pointer',
+        border:`1px solid color-mix(in srgb, ${GREEN} 20%, ${A.border})`,WebkitTapHighlightColor:'transparent'}}>
+      <div style={{height:3,background:GREEN}}/>
+      <div style={{padding:18}}>
+        <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4}}>
+          <span style={{padding:'3px 8px',borderRadius:4,fontSize:10,fontWeight:700,letterSpacing:1.4,color:GREEN,background:'rgba(74,222,128,0.12)',fontFamily:MONO}}>ROUTINES</span>
+          <div style={{flex:1}}/>
+          <Icon name="stretch" size={16} color={A.textFaint}/>
         </div>
+        <div style={{fontSize:22,fontWeight:700,color:A.text,fontFamily:DISPLAY,letterSpacing:-0.4,lineHeight:1.15,marginBottom:14}}>Daily routines</div>
+        <RoutineSummary plan={plan} day={day} active={active} log={log} map={exerciseMap}/>
+        {next && (
+          <div style={{marginTop:14,padding:'10px 12px',borderRadius:12,background:'rgba(255,255,255,0.03)',border:`1px solid ${A.border}`,
+            display:'flex',alignItems:'center',gap:10}}>
+            <ProgressRing done={nextProg.done} total={nextProg.total} size={32}>
+              <span style={{fontSize:9,color:GREEN,fontWeight:700,fontFamily:MONO}}>{next.routine.duration_min}'</span>
+            </ProgressRing>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:9,color:A.textFaint,fontFamily:MONO,letterSpacing:1.2,fontWeight:700}}>UP NEXT · {(next.routine.timing||'').toUpperCase().replace('_',' ')}</div>
+              <div style={{fontSize:13,color:A.text,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{next.routine.title}</div>
+            </div>
+            <StartButton progress={nextProg} onClick={() => setRunId(next.routine.id)}/>
+          </div>
+        )}
+      </div>
+      {runId && <div onClick={e => e.stopPropagation()}>
+        <RoutineRunner key={runId} plan={plan} map={exerciseMap} date={day.date} active={active}
+          routineId={runId} onStart={setRunId} onClose={() => setRunId(null)}/>
+      </div>}
+    </div>
+  );
+}
+
+function RoutineRow({routine, override, skip, week, date, log, onStart}) {
+  const [open, setOpen] = useState(false);
+  const p = routineProgress(log, date, routine);
+  const done = p.complete && !skip;
+  return (
+    <div style={{borderRadius:12,overflow:'hidden',marginBottom:8,opacity:skip?0.55:1,transition:'all .3s',
+      background: done ? 'rgba(74,222,128,0.05)' : 'rgba(255,255,255,0.02)',
+      border:`1px solid ${done ? 'rgba(74,222,128,0.32)' : A.border}`}}>
+      <div onClick={()=>setOpen(o=>!o)} role="button" tabIndex={0}
+        onKeyDown={e => { if (e.target === e.currentTarget && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); setOpen(o=>!o); } }}
+        style={{width:'100%',padding:'12px 14px',display:'flex',alignItems:'center',gap:10,cursor:'pointer',WebkitTapHighlightColor:'transparent'}}>
+        <ProgressRing done={p.done} total={p.total} complete={done}>
+          <span style={{fontSize:10,color:GREEN,fontWeight:700,fontFamily:MONO}}>{p.started ? `${p.done}/${p.total}` : `${routine.duration_min}'`}</span>
+        </ProgressRing>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontSize:13,color:A.text,fontWeight:600,fontFamily:SANS}}>{routine.title}</div>
           <div style={{fontSize:10,color:A.textDim,fontFamily:MONO,letterSpacing:0.6,marginTop:1}}>
-            {skip ? <span style={{color:'#ffb020',fontWeight:700}}>SKIP TODAY</span> : routine.timing?.toUpperCase()} · {(routine.exercises||[]).length} exercises
+            {skip ? <span style={{color:'#ffb020',fontWeight:700}}>SKIP TODAY</span>
+              : done ? <span style={{color:GREEN,fontWeight:700}}>DONE</span>
+              : routine.timing?.toUpperCase()} · {(routine.exercises||[]).length} exercises
+            {p.flexTotal > 0 && !skip && <> · +{p.flexDone}/{p.flexTotal} optional</>}
           </div>
           {(skip || override) && (
             <div style={{fontSize:11,color:skip?A.textDim:'#ffb020',lineHeight:1.4,marginTop:4}}>
@@ -1168,16 +1714,30 @@ function RoutineRow({routine, override, skip, week}) {
             </div>
           )}
         </div>
+        {!skip && <StartButton progress={{...p, complete: done}} onClick={onStart}/>}
         <span style={{transform:open?'rotate(180deg)':'rotate(0)',transition:'transform .2s'}}>
           <Icon name="down" size={14} color={A.textFaint}/>
         </span>
-      </button>
+      </div>
       {open && (
         <div style={{borderTop:`1px solid ${A.border}`}}>
-          {(routine.exercises||[]).map((ex,i) => (
-            <div key={i} style={{padding:'10px 14px',borderTop:i?`1px solid ${A.border}`:'none',opacity:ex._skip?0.5:1}}>
+          {(routine.exercises||[]).map((ex,i) => {
+            const sd = exSetsDone(log, date, routine.id, ex), tgt = exSetsTarget(ex), exd = sd >= tgt;
+            const canLog = !skip && !ex._skip;
+            return (
+            <div key={i} style={{padding:'10px 14px',borderTop:i?`1px solid ${A.border}`:'none',opacity:ex._skip?0.5:1,display:'flex',gap:10}}>
+              {canLog && (
+                <button onClick={() => { routineLog.set(date, routine.id, ex.name, exd ? 0 : tgt); buzz(25); }}
+                  aria-label={exd ? `Mark ${ex.name} not done` : `Mark ${ex.name} done`}
+                  style={{width:24,height:24,borderRadius:12,flexShrink:0,marginTop:-2,padding:0,cursor:'pointer',
+                    border:`2px solid ${exd?GREEN:sd?'rgba(74,222,128,0.5)':A.borderStrong}`,background:exd?GREEN:'transparent',
+                    display:'flex',alignItems:'center',justifyContent:'center',transition:'all .2s'}}>
+                  {exd ? <Icon name="check" size={13} color="#000" stroke={3}/> : sd ? <span style={{fontSize:8,color:GREEN,fontFamily:MONO,fontWeight:700}}>{sd}/{tgt}</span> : null}
+                </button>
+              )}
+              <div style={{flex:1,minWidth:0}}>
               <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',gap:8}}>
-                <div style={{fontSize:12,color:A.text,fontFamily:SANS}}>
+                <div style={{fontSize:12,color:exd?A.textDim:A.text,fontFamily:SANS}}>
                   {ex._tag && <span style={{fontSize:9,color:A.textFaint,fontFamily:MONO,marginRight:6}}>{i+1}.</span>}{ex.name}
                 </div>
                 <div style={{fontSize:9,color:A.textFaint,fontFamily:MONO,letterSpacing:0.5,flexShrink:0}}>
@@ -1187,15 +1747,17 @@ function RoutineRow({routine, override, skip, week}) {
               {ex._tag && (
                 <div style={{display:'flex',gap:6,marginTop:4,flexWrap:'wrap'}}>
                   <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'2px 6px',borderRadius:3,
-                    color:'#4ade80',background:'rgba(74,222,128,0.10)'}}>{ex._tag}</span>
+                    color:GREEN,background:'rgba(74,222,128,0.10)'}}>{ex._tag}</span>
                   {ex._skip && <span style={{fontSize:9,fontWeight:700,letterSpacing:0.8,fontFamily:MONO,padding:'2px 6px',borderRadius:3,
                     color:'#ffb020',background:'rgba(255,176,32,0.10)'}}>SKIP TODAY</span>}
                 </div>
               )}
               {ex.cue && <div style={{fontSize:11,color:A.textDim,marginTop:4,lineHeight:1.4}}>{ex.cue}</div>}
               <ExercisePhotos name={ex.name}/>
+              </div>
             </div>
-          ))}
+            );
+          })}
           {routine.notes && <div style={{padding:'10px 14px',borderTop:`1px solid ${A.border}`,background:'rgba(255,255,255,0.02)',fontSize:11,color:A.textDim,lineHeight:1.5,fontStyle:'italic'}}>{routine.notes}</div>}
         </div>
       )}
@@ -2917,6 +3479,12 @@ function App({plan, update}) {
     setTimeout(() => document.getElementById('app-scroll')?.scrollTo({top:0,behavior:'auto'}), 0);
   };
 
+  const focusRoutines = () => {
+    setJump(null);
+    setFilter('routines');
+    setTimeout(() => document.getElementById('app-scroll')?.scrollTo({top:0,behavior:'auto'}), 0);
+  };
+
   const jumpToDay = (d) => {
     setSelected(d);
     setView('day');
@@ -3140,6 +3708,7 @@ function App({plan, update}) {
                 </>
               )}
               {day.nutrition && <NutritionCardMinimal nutrition={day.nutrition} onOpen={focusNutrition}/>}
+              <RoutinesMinimal plan={plan} day={day} onOpen={focusRoutines}/>
               {allSessions.length > 0 && <DayTimeline day={day} plan={plan}/>}
             </>
           ) : (
@@ -3196,7 +3765,7 @@ function App({plan, update}) {
                 </>
               )}
               {showRoutines && (
-                <DailyRoutines routines={plan.daily_routines} day={day}/>
+                <DailyRoutines plan={plan} day={day}/>
               )}
             </>
           )}
