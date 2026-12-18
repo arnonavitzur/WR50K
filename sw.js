@@ -3,7 +3,7 @@
  * Bump CACHE whenever you deploy. That is the only lever: a new cache name
  * forces a fresh precache and drops everything from the previous version.
  */
-const CACHE = 'vt50k-v19';
+const CACHE = 'vt50k-v20';
 
 /* All paths are relative to this file, so the worker works unchanged whether
  * the site is served from a user page (user.github.io) or a project page
@@ -13,6 +13,7 @@ const PRECACHE = [
   './50k_dashboard.html',
   './combined_plan.json',
   './run_history.json',
+  './exercise_images.json',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -38,6 +39,21 @@ async function precache() {
       await cache.put(url, res.clone());
     })
   );
+  /* Exercise photos are listed in exercise_images.json, not here, so adding a
+   * photo never needs a sw.js edit. Fetched after the fixed list; a failure
+   * only costs offline photos. Give a replaced photo a new file name: images
+   * are served cache-first. */
+  try {
+    const map = await (await fetch('./exercise_images.json', { cache: 'reload' })).json();
+    const imgs = (map.entries || []).flatMap((e) => e.images || []);
+    await Promise.allSettled(imgs.map(async (src) => {
+      const url = './' + src;
+      const res = await fetch(url, { cache: 'reload' });
+      if (res.ok) await cache.put(url, res.clone());
+    }));
+  } catch (err) {
+    console.warn('[sw] exercise photos not precached:', err);
+  }
   const failed = results
     .map((r, i) => (r.status === 'rejected' ? PRECACHE[i] : null))
     .filter(Boolean);
@@ -77,7 +93,7 @@ function isHTML(request) {
  * own schedule, independent of a code deploy (the plan on a coach revision, the
  * history whenever build_run_history.mjs folds in a new FIT file). They must
  * never be served cache-first or an edit would never reach the device. */
-const DATA_FILES = ['combined_plan.json', 'run_history.json'];
+const DATA_FILES = ['combined_plan.json', 'run_history.json', 'exercise_images.json'];
 function isPlan(request) {
   const name = new URL(request.url).pathname.split('/').pop();
   return DATA_FILES.includes(name);

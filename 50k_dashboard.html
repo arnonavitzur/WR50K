@@ -644,6 +644,7 @@ function ExercisesCollapsible({exercises, color}) {
           </div>
           {ex.load && <div style={{fontSize:10,color:color.hue,fontFamily:MONO,letterSpacing:0.5,marginTop:2,fontWeight:600}}>{ex.load.toUpperCase()}</div>}
           {ex.cue && <div style={{fontSize:11,color:A.textDim,marginTop:4,lineHeight:1.4}}>{ex.cue}</div>}
+          <ExercisePhotos name={ex.name}/>
         </div>
       ))}
     </div>
@@ -730,6 +731,7 @@ function PrePostCard({block, kind, label, accent}) {
             </div>
           </div>
           {ex.cue && <div style={{fontSize:11,color:A.textDim,marginTop:3,lineHeight:1.4}}>{ex.cue}</div>}
+          <ExercisePhotos name={ex.name}/>
         </div>
       ))}
     </div>
@@ -1007,6 +1009,74 @@ const routinesForDay = (routines, day) => {
     .sort((a, b) => (ROUTINE_TIMING_ORDER[a.routine.timing] ?? 9) - (ROUTINE_TIMING_ORDER[b.routine.timing] ?? 9));
 };
 
+// ── Exercise photos (exercise_images.json) ───────────────────
+// Photos live outside the plan JSONs, matched to exercises by name at render
+// time, so a coach revision that rewrites daily_routines keeps them as long as
+// the exercise name still contains the entry's match words. plan_check.py
+// verify warns when an entry stops matching anything.
+const EXERCISE_IMAGES_URL = './exercise_images.json';
+let exerciseImagesPromise = null;
+const loadExerciseImages = () => exerciseImagesPromise || (exerciseImagesPromise =
+  fetch(EXERCISE_IMAGES_URL, {cache:'no-cache'})
+    .then(r => r.ok ? r.json() : null)
+    .then(d => (d && Array.isArray(d.entries)) ? d.entries : [])
+    .catch(() => []));
+function useExerciseImages() {
+  const [entries, setEntries] = useState([]);
+  useEffect(() => {
+    let live = true;
+    loadExerciseImages().then(e => { if (live) setEntries(e); });
+    return () => { live = false; };
+  }, []);
+  return entries;
+}
+const imagesFor = (entries, name) => {
+  const n = (name || '').toLowerCase();
+  const hit = entries.find(e => (e.match||[]).length && e.match.every(w => n.includes(String(w).toLowerCase())));
+  return hit ? (hit.images || []) : [];
+};
+function ExercisePhotos({name}) {
+  const entries = useExerciseImages();
+  const [big, setBig] = useState(null);
+  const imgs = imagesFor(entries, name);
+  if (!imgs.length) return null;
+  return (
+    <>
+      <div style={{display:'flex',gap:6,marginTop:8,overflowX:'auto'}}>
+        {imgs.map((src,i) => (
+          <button key={src} onClick={() => setBig(i)} aria-label={`Photo ${i+1} of ${name}`} style={{
+            padding:0,border:`1px solid ${A.border}`,borderRadius:8,background:'#fff',
+            flexShrink:0,cursor:'zoom-in',overflow:'hidden',WebkitTapHighlightColor:'transparent',
+          }}>
+            <img src={src} alt="" loading="lazy" style={{display:'block',height:72,width:'auto'}}/>
+          </button>
+        ))}
+      </div>
+      {/* Portal to <body>: an ancestor with a transform would otherwise become the
+          containing block of this fixed overlay and pin it inside the card. */}
+      {big != null && ReactDOM.createPortal(
+        <div onClick={() => setBig(null)} role="dialog" aria-label={name} style={{
+          position:'fixed',inset:0,zIndex:1000,background:'rgba(0,0,0,0.88)',
+          display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:16,gap:12,
+        }}>
+          <img src={imgs[big]} alt={name} style={{maxWidth:'100%',maxHeight:'75vh',borderRadius:12,background:'#fff'}}/>
+          <div style={{color:'#fff',fontSize:13,fontFamily:SANS,textAlign:'center',lineHeight:1.4}}>{name}</div>
+          <div style={{display:'flex',gap:8}}>
+            {imgs.map((src,i) => (
+              <button key={src} onClick={ev => { ev.stopPropagation(); setBig(i); }} aria-label={`Photo ${i+1}`} style={{
+                width:10,height:10,borderRadius:5,padding:0,border:'none',cursor:'pointer',
+                background:i===big?'#fff':'rgba(255,255,255,0.35)',
+              }}/>
+            ))}
+          </div>
+          <div style={{color:'rgba(255,255,255,0.55)',fontSize:10,fontFamily:MONO,letterSpacing:1}}>TAP OUTSIDE TO CLOSE</div>
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+
 function DailyRoutines({routines, day}) {
   const active = routinesForDay(routines, day);
   if (!active.length) return null;
@@ -1061,6 +1131,7 @@ function RoutineRow({routine, override, skip, week}) {
                 </div>
               </div>
               {ex.cue && <div style={{fontSize:11,color:A.textDim,marginTop:4,lineHeight:1.4}}>{ex.cue}</div>}
+              <ExercisePhotos name={ex.name}/>
             </div>
           ))}
           {routine.notes && <div style={{padding:'10px 14px',borderTop:`1px solid ${A.border}`,background:'rgba(255,255,255,0.02)',fontSize:11,color:A.textDim,lineHeight:1.5,fontStyle:'italic'}}>{routine.notes}</div>}

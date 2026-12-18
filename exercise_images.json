@@ -1,0 +1,98 @@
+{
+  "_about": "Exercise photos, matched to plan exercises by name at render time (50k_dashboard.html) so they survive any plan revision. An entry applies to every exercise whose name contains ALL of its 'match' words (case-insensitive). plan_check.py verify warns when an entry matches no exercise in the plan. Edit by hand; no rebuild needed.",
+  "source": "Shoulder Routine (Google Doc https://docs.google.com/document/d/10HaEVsINy9NFHQuwGUrDd9fKyrAmINMc3ynDTKGVrDw), exported 2026-12-18",
+  "entries": [
+    {
+      "id": "lower-trap-y",
+      "match": [
+        "lower trapezius"
+      ],
+      "source_title": "Prone Lower Trapezius Strengthening on Swiss Ball",
+      "images": [
+        "exercise_images/shoulder/lower-trap-y-1.jpg",
+        "exercise_images/shoulder/lower-trap-y-2.jpg"
+      ]
+    },
+    {
+      "id": "middle-trap-t",
+      "match": [
+        "middle trapezius"
+      ],
+      "source_title": "Prone Middle Trapezius with Legs Straight on Swiss Ball",
+      "images": [
+        "exercise_images/shoulder/middle-trap-t-1.jpg",
+        "exercise_images/shoulder/middle-trap-t-2.jpg"
+      ]
+    },
+    {
+      "id": "prone-extension",
+      "match": [
+        "shoulder extension"
+      ],
+      "source_title": "Prone Shoulder Extension on Swiss Ball",
+      "images": [
+        "exercise_images/shoulder/prone-extension-1.jpg",
+        "exercise_images/shoulder/prone-extension-2.jpg"
+      ]
+    },
+    {
+      "id": "er-retraction",
+      "match": [
+        "external rotation",
+        "retraction"
+      ],
+      "source_title": "Shoulder External Rotation and Scapular Retraction with Resistance",
+      "images": [
+        "exercise_images/shoulder/er-retraction-1.jpg",
+        "exercise_images/shoulder/er-retraction-2.jpg"
+      ]
+    },
+    {
+      "id": "flexion-serratus",
+      "match": [
+        "serratus"
+      ],
+      "source_title": "Shoulder Flexion Serratus Activation with Resistance",
+      "images": [
+        "exercise_images/shoulder/flexion-serratus-1.jpg",
+        "exercise_images/shoulder/flexion-serratus-2.jpg"
+      ]
+    },
+    {
+      "id": "scapular-clock",
+      "match": [
+        "scapular clock"
+      ],
+      "source_title": "Scapular Clock in Plank Position With Resistance Band",
+      "images": [
+        "exercise_images/shoulder/scapular-clock-1.jpg",
+        "exercise_images/shoulder/scapular-clock-2.jpg"
+      ]
+    },
+    {
+      "id": "er-abduction",
+      "match": [
+        "external rotation",
+        "abduction"
+      ],
+      "source_title": "Standing Single Arm Shoulder External Rotation in Abduction with Anchored Resistance",
+      "images": [
+        "exercise_images/shoulder/er-abduction-1.png",
+        "exercise_images/shoulder/er-abduction-2.png",
+        "exercise_images/shoulder/er-abduction-3.png"
+      ]
+    },
+    {
+      "id": "pnf-d2",
+      "match": [
+        "pnf"
+      ],
+      "source_title": "Shoulder PNF D2 with Resistance",
+      "images": [
+        "exercise_images/shoulder/pnf-d2-1.jpg",
+        "exercise_images/shoulder/pnf-d2-2.jpg",
+        "exercise_images/shoulder/pnf-d2-3.jpg"
+      ]
+    }
+  ]
+}
