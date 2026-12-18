@@ -8,10 +8,10 @@
     "plan_start": "2026-09-30",
     "plan_end": "2027-04-18",
     "generated_by": "Strength Coach (Claude)",
-    "generated_date": "2026-12-16",
-    "notes": "TUSCANY CROSSING 103K CYCLE - strength & mobility (rev 2.5). 29 weeks, 9/28/2026 -> 4/18/2027, aligned day-for-day with run_plan rev 2.8 (UA week types; strength rev 2.5). INPUTS: debrief v2 s5b/s10, course-demands brief v1.1 s4/s9 (eccentric -11,925 ft; Long Descent -4,574 ft gross at hours ~10-14; steep ascent >= +10% 2.4x Vermont incl. a 30%+ wall), cover note (strength copy + ask #5), athlete poles decision 9/30. || PRIORITIES: (1) POSTERIOR HEEL (FR-x) - the new weakest link and the tissue a double-distance race loads hardest; (2) DESCENT TOLERANCE at 100K dose (J-4); (3) the White River lateral-chain base (pronation, peroneals, hip/lateral stability) - unchanged, still the foundation; (4) climbing strength and pole endurance. || PERIODIZATION (Uphill Athlete model: general strength -> max strength -> muscular-endurance conversion -> specific maintenance): W1-2 re-entry (isometric, no HSR) | W3-6 GENERAL STRENGTH (10s, moderate, tempo; W6 deload + hop test) | W7-13 MAX STRENGTH (heavy 5s; moderate/light in the Gate D weeks) | W14-16 + W18-19 ME CONVERSION (W17 R and W20 T run light) (gym ME step-ups/lunges + one heavy lift kept; eccentric step-downs; reactive layer pogo -> skip/bound) | W21 LONG-EFFORT WEEK (light early, isometrics only after Wednesday) | W22 POST-EFFORT RECOVERY (mobility + upper, one conditional light lower) | W23-26 SPECIFIC MAINTENANCE (low volume, heavy load, decline eccentrics, pole endurance; the terrain supplies the ME) | W27-29 TAPER (maintenance -> isometrics). The run plan's on-terrain ME (steep weighted climbing) is not duplicated here. || HEEL PROTOCOL (FR-x), INSERTIONAL-SAFE: the pain sits just below the Achilles attachment, so compression at end-range dorsiflexion is the thing to avoid early. (a) Daily evening isometrics (bent-knee soleus priority) - frequency over volume; (b) HSR on the floor (seated soleus + straight-knee raises), NO DEFICIT / off-step range until 4 consecutive quiet weeks, deficit may return from W14; (c) calf stretches on flat ground; (d) progress load, not reps; (e) 24-h rule: <= 2/10 during and back to baseline next morning = right dose; worse next morning = back one step for a week and tell the coach; (f) persists > 2 weeks or returns in training = clinician look (profile). Poles from Gallina offload part of the steep-ascent calf work in the race. || DESCENT (J-4): loaded/eccentric step-downs all cycle, Nordic eccentrics from W7, decline eccentric single-leg squats W23-26; the Thursday descent ladder (run plan) is the on-terrain dose. KNEE GATE unchanged: eccentric quad work never first, bodyweight step-down check in pre_lower. || REACTIVE/SSC: SINGLE-LEG HOP TEST in Lower B Thu 11/5 (W6) - PASSED (11/6 morning read clean): 20 continuous low hops per leg, right first; PASS = pain-free + no heel/forefoot/lateral-ankle response next morning. Gates hill sprints (run W7+), pogo hops (W8+) and skips/bounds (W15+). Fail -> retest in 2 weeks. First thing pulled on any signal. || UPPER BODY (athlete standard, rev 2.1): TWO upper sessions EVERY week W1-28 (Upper A pull/pole + Upper B push/shoulder health; light versions in recovery, gate, race and taper weeks), one light session in race week, plus the daily shoulder_maintenance routine. Band external rotation is in every upper session. || SWIMMING (athlete, rev 2.2): Total Immersion, easy, as general aerobic + upper-body work. MONDAY (active recovery after the long run) and FRIDAY (before Upper B; push complements the swim's pull). Wednesday avoided (Upper A is pull - same muscles), Tue/Thu avoided (already double days). Ramp-in: 1/week Fridays W2-5, 2/week from W6, 30 -> 45-50 min by Build, 30-min technique-only in the peak run weeks (W23-25). NO swim on the Mondays before AeT tests (identical inputs), on gate-day+1 Mondays (W11, W13), on long-effort+1 (W22), or in race week (W29); W22 has one swim (Friday). W11/W13 Friday swims move to Saturday with Upper B. Not counted in run volume or the ramp guard; swim_minutes counted in weekly hours. SHOULDER STACK (left shoulder history + 2 upper sessions + poles from January): stop at the first front/top pinch; swimming is dropped before Upper A. Swim sessions use the v1.7 cross_session type (master_schema_v6); strength_sessions counts exclude them. || POLES (decision 9/30: race with poles from ~mi 27): pole-specific upper work (straight-arm pulldown, triceps, double-pole band pulls) from W14. || DOUBLE-DAY RULES (carried): run first, 4+ h gap; lower body PM after the Tuesday climbing session and the Thursday session is valid; no lower-body strength day-of or day-before the Sunday long run; Gate D and long-effort weeks protected. Age-50 recovery criteria (carried): drop a session (Upper B first, then reduce Lower A load - never skip Lower B tendon work, the heel isometrics or the shoulder work) when 2 of: resting HR +7 bpm, sleep < 6 h twice in 3 days, soreness beyond 48 h. NO NSAIDs around loading sessions. || COMPLIANCE (ask #5, carried): every P1 item is a named session or routine; Sunday check in every week; two P1 misses in a week = message the coach. Home gym: barbell, squat rack, pull-up bar, cable row, bands, box (weighted vest optional for ME step-ups; dumbbells work). || REV 2.3 RUN-PLAN INTERACTIONS (from W18): (1) HEEL BUDGET - the Tuesday treadmill climb (45-95 min continuous at +6%, max +8%) is counted as posterior-heel load: the loaded straight-knee calf raise leaves Tuesday Lower A in W18-W26; Thursday's bent-knee/standing HSR is the one heavy calf session; ME step-ups are cued heel-and-hip, not calf. Heel > 2/10 on the treadmill = skip Tuesday's step-ups/ME block for bent-knee isometrics. (2) REACTIVE STACKING - Thursday Lower B -> Friday hill sprints / downhill pick-ups -> Saturday medium-long is three elastic/eccentric days in a row, so from W18 the Lower B reactive layer is low-amplitude pogos only (2 x 20; no skips or bounds); Friday's sprints are the week's high-intensity elastic stimulus. W14-16 keep skips/bounds (Friday is pick-ups, not sprints). (3) THURSDAY ECCENTRIC VOLUME - descent sessions now run to 130 min / ~1,650 ft at -6% plus pole-free steep pitches (W18-19; run plan rev 2.13 - all descents pole-free, RS FR-ag); on any Thursday with a >= 100-min descent session (W16, W18, W19, W23-25) the lateral step-down drops to bodyweight 2 x 8. The heavy gym eccentrics (step-downs, decline squats, Nordics) stay on Tuesday, which from W18 has no descent - 48 h before Thursday's downhill. || REV 2.8 SATURDAY FINISHERS (run plan rev 2.16, RS FR-ai): W23-W25 Saturdays add a 30/45/60-min treadmill hike at 7-10% (<= 8/8.5/9 min at 12-15%) after the B2B day-1 run - counted in the heel budget as steep-incline Achilles load. Calf/heel isometrics stay in through W25 (RS); no Saturday strength in W23-W25; the next-morning heel read governs the next finisher. || REV 2.15 (7 Dec, run plan rev 2.29): right-leg tightness reported 12/6 (right inner ankle, right calf, outside-bottom of the right heel); Gate D #1 moved Mon 12/7 -> Sun 12/13. W11 is a calf-protected week (isometrics in, heavy/eccentric calf raises and all reactive work out); W12 shifts one day behind the gate. SUPERSEDED above: 'gate-day+1 Mondays (W11, W13)' - the gate +1 Mondays are now W12 (12/14) and W13 (12/21); 'W11/W13 Friday swims move to Saturday' - the W11 swim stays on Friday 12/11 (W13 unchanged).",
-    "revision": "2.18",
-    "revision_notes": "CURRENT REVISION 2.18 (2026-12-16). ELLIPTICAL VOLUME (athlete question 16 Dec; he had already done 40- and 60-min Zone 1-2 sessions). The 20/30/40/45/50/50/60-min ladder of rev 2.17 is replaced: W12 Thu 12/17 60, Sun 12/20 LONG 90 (150 min carded + 100 done); W13 Mon 45, Tue 60, Thu 75, Sun 12/27 LONG 120 (300 min); W14 Mon 45, Wed 60, Thu 60, Sat 1/2 LONG 150, Sun 45 (360 min). New 'Elliptical - LONG aerobic' card (hourly 2-3 min breaks, run-style fueling). Step-up conditional on a quiet foot. No strength, swim or routine change. PT sessions mornings / strength afternoons noted. BASE VERIFIED: rev 2.17 asserted from the folder copy. || PREVIOUS: CURRENT REVISION 2.17 (2026-12-16). PT REPORT 16 Dec, SYNC TO run_plan rev 2.31 (no running through at least ~12/27; W12-W14 carry no run). PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT CLEARED: daily exercises kept; elliptical unless painful; lower-body strength with no lunges, no hops, no dynamic loading. CHANGES 12/16-1/3: the three floor & seated PT-hold sessions (12/16, 12/20, 12/23) REMOVED. NEW 'Lower A - strength, moderate (PT-cleared)' on 12/16 and 12/29 (the rev 2.15 moderate card: single-leg loaded calf raise -> two-leg floor raise at bodyweight or a mid-range hold; loaded step-down -> bodyweight low box; Nordic 3 -> 2 sets). 'Lower B - Tendon Isometrics & Lateral Chain (PT-cleared)' on 12/19 and 12/31 (the 12/10 isometric card; the 12/31 HSR + reactive card removed). 'Lower - combined, light (PT-cleared)' restored on 12/23. Lower A Muscular Endurance conversion (12/29) deferred. NEW cross sessions 'Elliptical - easy aerobic (PT-allowed)' (type cross, subtype other): 12/17 20 min, 12/20 30, 12/22 40, 12/24 45, 12/27 50, 12/30 50, 1/2 60. Upper sessions and swims as carded. ROUTINES: the rev 2.16 hold on the Foot & Arch Correctives and the Evening Heel & Tendon Isometrics is LIFTED (day notes). Week notes and weekly_targets W12-W14. W15-W16 remain ON HOLD. BASE VERIFIED: strength rev 2.16, run_plan rev 2.30.3 and the rev 2.15 backup asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.16 (2026-12-13). RUN PLAN REV 2.30-2.30.3 SYNC (12/13 no-go; PT-gated return; no gate in 2026). Athlete report 13 Dec: discomfort/tightness at the inner sole of the right foot and inner lower right calf, minimal swelling at the inner sole (peaked before 12/6), gait affected, hamstrings compensating; PT visit early in the week of 12/14. CHANGES 12/13-12/27: Lower A (12/16), Lower B (12/17) and 'Lower - combined, light' (12/23) REMOVED; new 30-min 'Lower - floor & seated, foot-unloaded (PT hold)' session on Wed 12/16, Sun 12/20 and Wed 12/23 (bridges, side-lying abduction, clamshells, seated knee extension, light hamstring curl, dead bug, knee side plank, short Copenhagen); 12/17 routines only (return-test day). Upper A (12/15, 12/22), Upper B light and the easy TI swims (12/18, 12/26) kept, swim with eased kick. Day notes 12/13-12/27 rewritten to the new run days (Thu 12/17, Sat 12/19 opt, Mon 12/21, Wed 12/23, Fri 12/25, Sun 12/27) with the morning log. ROUTINES ON HOLD by day note (daily_routines block itself unchanged): Foot & Arch Correctives and Evening Heel & Tendon Isometrics skipped; lateral walk and single-leg balance reach skipped. Week notes and weekly_targets W12-W13; W14-W16 marked ON HOLD. The PT's exercises and limits replace these cards when given. BASE VERIFIED: strength rev 2.15 and run_plan rev 2.30.3 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.15 (2026-12-07). RUN PLAN REV 2.27-2.29 SYNC. 2.27, 2.28: no strength change. 2.29 (right-leg tightness reported 12/6: right inner ankle, right calf, outside-bottom of the right heel; Gate D #1 not run 12/7 -> Sun 12/13; W11 run = rest Mon-Wed, flat test run Thu, optional easy Fri, rest Sat, gate Sun; W12 Tue = gate +2 flat recovery run). W11 RE-KEYED, CALF-PROTECTED: Mon 12/7 rest (gate card note removed); Tue 12/8 full rest -> Lower A moderate, calf-protected (loaded straight-knee calf raise -> mid-range isometric 3 x 45 s; step-down bodyweight 2 x 8; 50 min; was MAX loads on Wed 12/9); Wed 12/9 -> Upper A (from Thu); Thu 12/10 -> Lower B isometric version after the test run (soleus HSR -> loaded isometric 4 x 45 s; eversion light; lateral step-down bodyweight 2 x 8; pogo hops removed; 40 min; skip rule tied to the test run; was full Lower B Fri 12/11); Fri 12/11 -> swim 30 min + Upper B light (from Sat 12/12; swim 45 -> 30, carries out); Sat 12/12 -> rest (day before the gate); Sun 12/13 note -> Gate D #1. All FALLBACK (12/8 gate) lines removed. W11 swim_minutes 45 -> 30. W12: Mon 12/14 swim dropped -> gate +1 full rest; Upper A Wed 12/16 -> Tue 12/15 and Lower A (moderate) Tue 12/15 -> Wed 12/16 (no lower loading on gate +2); 12/16 calf raise 4 x 6 heavy -> 3 x 6 moderate, conditional on 0-1 ratings; 12/17 soleus HSR conditional cue + day note; W12 swim target 2/75 -> 1/30. Week notes W10-W12, weekly_targets notes (run mileage 26.9 / 38.4) and meta.notes (rev 2.15 clause; older swim lines marked superseded, not rewritten). W13 on unchanged. Reactive work (pogos) returns by a later revision. NO-GO on 12/13 -> re-plan with the run plan. BASE VERIFIED: strength rev 2.14 and run_plan rev 2.29 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.14 (2026-11-22). RUN PLAN REV 2.26 SYNC (RS 21 Nov, date moves only): Sun 11/22 day note -> rest; Mon 11/23 -> long-run day (Alpine x4), routines only, no swim; Tue 11/24 Lower A REMOVED -> rest day (day after the long run, day before the test; RS: no eccentric load); Wed 11/25 day note -> AeT test #2 AM then travel. LOWER A W9 DROPPED (strength-lane call): no slot after the test clears the rules (11/26 arrival day - no heavy work after an overnight flight; 11/27 Lower B + sprints; 11/28 day before the long run; 11/30 day after it, 12/1 already Lower A). Gap 11/17 -> 12/1 in max strength accepted; Lower B (P1) untouched. W9 strength_sessions 4 -> 3. W17 note reference to W9 reworded. No set, load or exercise change. BASE VERIFIED: strength rev 2.13 and run_plan rev 2.26 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.13 (2026-11-20). RUN PLAN REV 2.20-2.25 SYNC. 2.20: Sat finishers pole-on (now Sun 3/7, Sat 3/13, 3/20) - day_notes note the small upper/trunk load, no session change. 2.21-2.23: no strength change. 2.24 TRAVEL #2 (Raanana 2/24-3/6, gym, pool assumed unavailable): 2/24 mobility session in the morning before the flight; 2/25 arrival day = routines only; light post-effort lower Thu 2/25 -> Fri 2/26; Upper B (light) Fri 2/26 -> Sat 2/27; swims 2/26, 3/1, 3/5 dropped (W22 and W23 swim targets 0); 3/5 Upper B before the evening flight; 3/6 landing day rest; B2B day 1 + finisher notes Sat 3/6 -> Sun 3/7. 2.24 + 2.25 W24: Mon 3/8 Alpine x7 - swim dropped; Tue 3/9 run-plan rest - Upper A moves Wed 3/10 -> Tue 3/9, no lower loading; Lower A Tue 3/9 -> Wed 3/10 with the treadmill climb, eccentric step-down and decline single-leg squat removed (40 -> 30 min; Alpine x7 48 h before, 130-min descent ~14 h after); Thu 3/11 Lower B unchanged plus a quad-soreness skip on the lateral step-down. W24 swim target 1. No other set, load or exercise change. BASE VERIFIED: strength rev 2.12 and run_plan rev 2.25 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.12 (2026-11-19). RUN PLAN REV 2.18 + 2.19 SYNC (Raanana trip 11/25-12/5; Gate D #1 Sun 12/6 -> Mon 12/7 with readiness fallback to Tue 12/8). TRIP (athlete: full gym, no pool): W9 Upper A Wed 11/25 -> Thu 11/26 (travel day), Lower B Thu 11/26 -> Fri 11/27 (not the arrival day), Upper B Fri 11/27 -> Sat 11/28; swims 11/27, 11/30 and 12/4 dropped (W9 and W10 swim targets 0). No set, load or exercise change. GATE: 12/6 rest, no lower 12/6-12/8; 12/8 = gate +1 full rest (no swim) - Upper A moves Tue 12/8 -> Thu 12/10; Lower A stays Wed 12/9 PM after the gate +2 rating. W10 Lower A/B gate-week notes re-keyed to Mon 12/7. FALLBACK (rev 2.19 readiness rule) written as one-line contingencies on 12/7-12/15: 12/9 rest, Lower A Thu 12/10, Upper A Fri 12/11, Lower B Sat 12/12, swim + Upper B Sun 12/13, 12/14 swim dropped (long run), 12/15 Lower A light if needed. BASE VERIFIED: strength rev 2.11 and run_plan rev 2.19.1 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.11 (2026-11-19). RUN PLAN REV 2.17.3 SYNC (athlete schedule conflict on Thu 11/19). The descent session moved to Fri 11/20 and fast-feet was dropped; Thu 11/19 = treadmill easy run + flat pick-ups. Strength swaps to match: Lower B (with its post-11/15 gate) moves Thu 11/19 -> Fri 11/20, PM after the descent run; the easy TI swim + Upper B move Fri 11/20 -> Thu 11/19. No set, load or exercise change. Lower-body/eccentric work stays off Sat 11/21 (rest) ahead of the 11/22 long run. BASE VERIFIED: strength rev 2.10 and run_plan rev 2.17.3 asserted from the folder copies. || REVISION 2.10 (2026-11-17). RUN PLAN REV 2.17 SYNC (headlamp resequence; TP note 17 Nov). Wed 11/18: run moves to the evening (headlamp #1, ~17:15) - day_notes now AM Upper A - Pull + evening run; no set or load change. day_notes resynced to run titles: 11/22 'Long run - ALPINE x4 (daylight start)', 1/24 'Long run - PRE-DAWN START + early breakfast'. No session changed. BASE VERIFIED: strength rev 2.9 and run_plan rev 2.17 asserted from the folder copies. || REVISION 2.9 (2026-11-16). RUN PLAN REV 2.14 + 2.15 SYNC (TP notes 14 and 16 Nov; applied after rev 2.8's 2.16 sync, catching up). 2.14 OVERLOOK OFF: Sun 11/15 day_notes carry the new run title (Boat Basin x3 + flat); Tue 11/17 Lower A HOLD kept, reason reworded to 48 h after ~4.5 mi of -6% road descent; Thu 11/19 gate keyed to the post-11/15 Boat Basin read; the 11/17 and 11/19 session notes (Overlook hold / post-Overlook gate) re-keyed to the Boat Basin run, same rules. 2.15 OPTIONAL WEDNESDAY STRIDES (1/27, 2/3, 3/3, 3/10, 3/17): checked - those Wednesdays are Upper A only (no calf, heel or plyometric work), so no conflict; day_notes note the add-on and keep the evening heel isometrics moderate on a strides day. No exercise, set, rep, load, session or date changed. BASE VERIFIED: rev 2.8 asserted from the folder copy. || REVISION 2.8 (2026-11-16). RUN PLAN REV 2.16 SYNC - SATURDAY TREADMILL FINISHERS (RS FR-ai rulings 'Vertical sufficiency' v1 and 'FR-ai gain-ramp conflict' v1; TP note 16 Nov). Sat 3/6, 3/13, 3/20 day_notes: the 30/45/60-min treadmill hike finisher after the medium-long, heel isometrics kept, next-morning heel read, Sunday long run follows. Tue 3/16 day_notes: treadmill climb 75 min (session 100 min), Lower A unchanged. W23-W25 week_notes and meta.notes (heel budget) updated. Checked: no Saturday strength session in W23-W25 (no collision); heel_isometrics_evening is active W1-29 with no W23-25 override, so the RS requirement 'calf isometrics stay in through W25' is already met. No exercise, set, rep, load, session or date changed. (2.14/2.15 applied in rev 2.9.) BASE VERIFIED: rev 2.7 asserted from the folder copy. || REVISION 2.7 (2026-11-14). RUN PLAN REV 2.13 SYNC - POLE-FREE DESCENTS (RS FR-ag; TP note 14 Nov): every training descent is now run without poles, so slightly more eccentric load lands on the quads. Changes: meta priority (3) and W18 week_notes 'pole-assisted' -> 'pole-free' steep pitches; soreness/knee conditionals added (base prescription unchanged) on Tue 11/17 Lower A (Overlook hold), Thu 1/28 and 2/4 Lower B lateral step-down, Tue 3/9 and 3/23 Lower A long-run trims. Pole-specific upper work from W14 unchanged (poles still used on climbs). No sets, reps, loads or dates changed in the base prescription. BASE VERIFIED: rev 2.6 asserted from the folder copy. || REVISION 2.6 (2026-11-06). SINGLE-LEG HOP TEST PASSED (athlete report 11/6): Thu 11/5, pain-free, 11/6 morning read clean at heel, forefoot and lateral ankle. Unlocked: hill sprints (run W7), pogo hops (Lower B W8, still subject to the post-11/15 Overlook read on 11/19), skips/bounds (W15+). Remaining gate on all reactive work: posterior heel <= 1/10. Result recorded on the 11/5 test exercise; W7 note corrected - sprints start Tue 11/10 (run plan), not Friday; meta notes, W6-W8 week_notes and the gated cues updated. Text-only: no exercise, set, load or session count changed. Aligned with run_plan rev 2.12. BASE VERIFIED: strength rev 2.5 asserted from the folder copy. || REVISION 2.5 (2026-11-02). REALIGNED TO run_plan rev 2.8 (RS ruling 'Overlook logistics' v1, 2 Nov; TP note runplan_rev2_8). Overlook is now used once (Sun 11/15 only). (1) Tue 3/9 and Tue 3/23 Lower A: the descent-eccentric trim (eccentric step-down and decline single-leg squat 2 sets each, 40 min) is KEPT and re-keyed - 3/7 is now Alpine x7 (~2,800 ft, pitch ~-8.6%/-11% on the last 3 laps) and 3/21 Febapple x2.6 (~3,100 ft, ~-9..-10% descents, cores to -15%); less steep than Overlook, but equal or greater total descent 48 h before each session. Overlook references removed. (2) day_notes for Sun 3/7 and Sun 3/21 resynced to the new run titles. (3) Sun 11/15 (Overlook intro), Tue 11/17 Lower A hold and Thu 11/19 gate unchanged. No exercise, set, load or session count changed. BASE VERIFIED: strength rev 2.4 and run_plan rev 2.8 asserted from the folder copies. || REVISION 2.4 (2026-10-22). REALIGNED TO run_plan rev 2.4 (venues + Overlook; TP note 'runplan_rev2_4' v1.1). (1) Tue 11/17 Lower A held at the W7 level (11/10: back squat 4x5 heavy, loaded step-down 3x8 moderate) - no planned increase, 48 h after the Overlook intro on Sun 11/15; concentric/isometric work unchanged. (2) Thu 11/19 Lower B gated on the same post-11/15 read as the AM descent session; not clean -> repeat the 11/12 session (no pogo entry, no load increase). (3) Tue 3/9 and Tue 3/23 Lower A: eccentric step-down and decline single-leg squat 3 -> 2 sets each (Overlook blocks on 3/7 and 3/21 supply the eccentric dose); duration 45 -> 40 min. (4) day_notes for 11/15, 11/22, 3/7, 3/21 resynced to the run titles (headlamp #1 now 11/22). No other session changed. BASE VERIFIED: strength rev 2.3 and run_plan rev 2.4 asserted from the folder copies. || CURRENT REVISION 2.3 (2026-10-22). REALIGNED TO run_plan rev 2.3.1 (UA week types from W5; Oracle 50M replaced by the Sun 2/21 long effort; AeT tests 11/24 and 1/19 only). W1-W4 untouched; hop test (Thu 11/5), Gate D runs and race date unchanged. WEEK MAP: W15 Monday swim restored (1/5 test moved); W17 Monday swim removed (rest before AeT #3 1/19), light week kept, Lower A follows the test; W18 rebuilt from Oracle week to a normal ME-conversion loading week (Lower A ME, Upper A pole, Lower B, swim + Upper B, Monday swim); W19 rebuilt from post-Oracle recovery to a loading week at W18 loads; W20 T week kept light; W21 becomes the long-effort week (old Oracle-week logic: light Lower A Tue, light Upper A Wed, isometrics Thu, swim + light Upper B Fri, nothing Sat-Sun; Monday swim returns since the 2/16 test is dropped); W22 uses the post-Oracle template (no Monday swim, light Upper A Tue, mobility Wed, conditional light lower Thu, swim + light Upper B Fri); W24 is now a loading S week - full sessions, 'recovery/light' note retired, swims technique-only 30/30. Specific period now W23-26. RULES ADDED (meta.notes 'REV 2.3 RUN-PLAN INTERACTIONS'): heel budget for the Tuesday treadmill climb (straight-knee calf raise out of Lower A W18-26), reactive trim to low pogos from W18 (Friday hill sprints), bodyweight lateral step-downs after >= 100-min descent Thursdays (W16, 18, 19, 23-25). Evening heel isometrics override moved from W18 to W21. All day_notes W5-W29 regenerated from the run plan (Friday is now a run day every week). weekly_targets strength/swim counts re-derived. No schema change (1.7, valid against master schema v1.8). || REVISION 2.2 (2026-09-30). SWIMMING ADDED (athlete): 42 easy Total Immersion sessions, Monday + Friday, ramped in from 1/week (W2-5) to 2/week (W6+), 20-50 min, as type cross / subtype swim (schema 1.4 -> 1.7, master_schema_v6). weekly_targets gains swim_sessions and swim_minutes (derived). No strength session, exercise or load touched; strength_sessions counts unchanged. || CURRENT REVISION 2.1 (2026-09-30). ATHLETE STANDARD: 2 upper sessions every week. Upper B ADDED to the 16 weeks that had one upper session (W1, 2, 6, 9, 10, 11, 12, 13, 17, 18, 19, 20, 24, 26, 27, 28; light version where the week is recovery/gate/race/taper) and one light Upper A added in race week W29. Upper B content gains scapular push-up, band face pull and band external rotation in every week (shoulder health). No lower session, run-plan day or load outside Upper B touched. Week notes stating session counts updated. || CURRENT REVISION 2.0 (2026-09-30). NEW CYCLE - Tuscany Crossing 103K; replaces the Vermont block (rev 1.4) wholesale. Routines: tendon_isometrics_evening REPLACED by heel_isometrics_evening (FR-x); daily_mobility ADDED; the other three carried, active 1-29. Protocols carried with heel-safe cues. No schema change (session/exercise fields as before). Companion: run_plan rev 2.0 - every strength day was generated against the run plan's day map."
+    "generated_date": "2026-12-18",
+    "notes": "TUSCANY CROSSING 103K CYCLE - strength & mobility (rev 2.5). 29 weeks, 9/28/2026 -> 4/18/2027, aligned day-for-day with run_plan rev 2.8 (UA week types; strength rev 2.5). INPUTS: debrief v2 s5b/s10, course-demands brief v1.1 s4/s9 (eccentric -11,925 ft; Long Descent -4,574 ft gross at hours ~10-14; steep ascent >= +10% 2.4x Vermont incl. a 30%+ wall), cover note (strength copy + ask #5), athlete poles decision 9/30. || PRIORITIES: (1) POSTERIOR HEEL (FR-x) - the new weakest link and the tissue a double-distance race loads hardest; (2) DESCENT TOLERANCE at 100K dose (J-4); (3) the White River lateral-chain base (pronation, peroneals, hip/lateral stability) - unchanged, still the foundation; (4) climbing strength and pole endurance. || PERIODIZATION (Uphill Athlete model: general strength -> max strength -> muscular-endurance conversion -> specific maintenance): W1-2 re-entry (isometric, no HSR) | W3-6 GENERAL STRENGTH (10s, moderate, tempo; W6 deload + hop test) | W7-13 MAX STRENGTH (heavy 5s; moderate/light in the Gate D weeks) | W14-16 + W18-19 ME CONVERSION (W17 R and W20 T run light) (gym ME step-ups/lunges + one heavy lift kept; eccentric step-downs; reactive layer pogo -> skip/bound) | W21 LONG-EFFORT WEEK (light early, isometrics only after Wednesday) | W22 POST-EFFORT RECOVERY (mobility + upper, one conditional light lower) | W23-26 SPECIFIC MAINTENANCE (low volume, heavy load, decline eccentrics, pole endurance; the terrain supplies the ME) | W27-29 TAPER (maintenance -> isometrics). The run plan's on-terrain ME (steep weighted climbing) is not duplicated here. || HEEL PROTOCOL (FR-x), INSERTIONAL-SAFE: the pain sits just below the Achilles attachment, so compression at end-range dorsiflexion is the thing to avoid early. (a) Daily evening isometrics (bent-knee soleus priority) - frequency over volume; (b) HSR on the floor (seated soleus + straight-knee raises), NO DEFICIT / off-step range until 4 consecutive quiet weeks, deficit may return from W14; (c) calf stretches on flat ground; (d) progress load, not reps; (e) 24-h rule: <= 2/10 during and back to baseline next morning = right dose; worse next morning = back one step for a week and tell the coach; (f) persists > 2 weeks or returns in training = clinician look (profile). Poles from Gallina offload part of the steep-ascent calf work in the race. || DESCENT (J-4): loaded/eccentric step-downs all cycle, Nordic eccentrics from W7, decline eccentric single-leg squats W23-26; the Thursday descent ladder (run plan) is the on-terrain dose. KNEE GATE unchanged: eccentric quad work never first, bodyweight step-down check in pre_lower. || REACTIVE/SSC: SINGLE-LEG HOP TEST in Lower B Thu 11/5 (W6) - PASSED (11/6 morning read clean): 20 continuous low hops per leg, right first; PASS = pain-free + no heel/forefoot/lateral-ankle response next morning. Gates hill sprints (run W7+), pogo hops (W8+) and skips/bounds (W15+). Fail -> retest in 2 weeks. First thing pulled on any signal. || UPPER BODY (athlete standard, rev 2.1): TWO upper sessions EVERY week W1-28 (Upper A pull/pole + Upper B push/shoulder health; light versions in recovery, gate, race and taper weeks), one light session in race week, plus the shoulder routine (rev 2.19): bands daily + ball and weights 5 days a week. Band external rotation is in every upper session. || SWIMMING REMOVED (athlete, 18 Dec 2026, rev 2.19): no swims from 12/18 on; swim-only Mondays are rest days, Fridays keep the run and Upper B. Nothing replaces them. || POLES (decision 9/30: race with poles from ~mi 27): pole-specific upper work (straight-arm pulldown, triceps, double-pole band pulls) from W14. || DOUBLE-DAY RULES (carried): run first, 4+ h gap; lower body PM after the Tuesday climbing session and the Thursday session is valid; no lower-body strength day-of or day-before the Sunday long run; Gate D and long-effort weeks protected. Age-50 recovery criteria (carried): drop a session (Upper B first, then reduce Lower A load - never skip Lower B tendon work, the heel isometrics or the shoulder work) when 2 of: resting HR +7 bpm, sleep < 6 h twice in 3 days, soreness beyond 48 h. NO NSAIDs around loading sessions. || COMPLIANCE (ask #5, carried): every P1 item is a named session or routine; Sunday check in every week; two P1 misses in a week = message the coach. Home gym: barbell, squat rack, pull-up bar, cable row, bands, box (weighted vest optional for ME step-ups; dumbbells work). || REV 2.3 RUN-PLAN INTERACTIONS (from W18): (1) HEEL BUDGET - the Tuesday treadmill climb (45-95 min continuous at +6%, max +8%) is counted as posterior-heel load: the loaded straight-knee calf raise leaves Tuesday Lower A in W18-W26; Thursday's bent-knee/standing HSR is the one heavy calf session; ME step-ups are cued heel-and-hip, not calf. Heel > 2/10 on the treadmill = skip Tuesday's step-ups/ME block for bent-knee isometrics. (2) REACTIVE STACKING - Thursday Lower B -> Friday hill sprints / downhill pick-ups -> Saturday medium-long is three elastic/eccentric days in a row, so from W18 the Lower B reactive layer is low-amplitude pogos only (2 x 20; no skips or bounds); Friday's sprints are the week's high-intensity elastic stimulus. W14-16 keep skips/bounds (Friday is pick-ups, not sprints). (3) THURSDAY ECCENTRIC VOLUME - descent sessions now run to 130 min / ~1,650 ft at -6% plus pole-free steep pitches (W18-19; run plan rev 2.13 - all descents pole-free, RS FR-ag); on any Thursday with a >= 100-min descent session (W16, W18, W19, W23-25) the lateral step-down drops to bodyweight 2 x 8. The heavy gym eccentrics (step-downs, decline squats, Nordics) stay on Tuesday, which from W18 has no descent - 48 h before Thursday's downhill. || REV 2.8 SATURDAY FINISHERS (run plan rev 2.16, RS FR-ai): W23-W25 Saturdays add a 30/45/60-min treadmill hike at 7-10% (<= 8/8.5/9 min at 12-15%) after the B2B day-1 run - counted in the heel budget as steep-incline Achilles load. Calf/heel isometrics stay in through W25 (RS); no Saturday strength in W23-W25; the next-morning heel read governs the next finisher. || REV 2.15 (7 Dec, run plan rev 2.29): right-leg tightness reported 12/6 (right inner ankle, right calf, outside-bottom of the right heel); Gate D #1 moved Mon 12/7 -> Sun 12/13. W11 is a calf-protected week (isometrics in, heavy/eccentric calf raises and all reactive work out); W12 shifts one day behind the gate. SUPERSEDED above: 'gate-day+1 Mondays (W11, W13)' - the gate +1 Mondays are now W12 (12/14) and W13 (12/21); 'W11/W13 Friday swims move to Saturday' - the W11 swim stays on Friday 12/11 (W13 unchanged).",
+    "revision": "2.19",
+    "revision_notes": "CURRENT REVISION 2.19 (2026-12-18). ATHLETE REQUESTS 18 Dec. (1) SWIMMING REMOVED: 26 swim sessions (1010 min) from 12/18 to 4/9 deleted; swim-only Mondays become rest days; day notes, week notes and weekly_targets updated; past swims left as history. (2) SHOULDER ROUTINE REPLACED by the athlete's Shoulder Routine sheet: shoulder_maintenance is now 4 daily band exercises; new shoulder_ball_weights routine with the 4 exercises prescribed 5x/week. No change to the strength or elliptical sessions. BASE VERIFIED: rev 2.18 asserted from the folder copy. || PREVIOUS: CURRENT REVISION 2.18 (2026-12-16). ELLIPTICAL VOLUME (athlete question 16 Dec; he had already done 40- and 60-min Zone 1-2 sessions). The 20/30/40/45/50/50/60-min ladder of rev 2.17 is replaced: W12 Thu 12/17 60, Sun 12/20 LONG 90 (150 min carded + 100 done); W13 Mon 45, Tue 60, Thu 75, Sun 12/27 LONG 120 (300 min); W14 Mon 45, Wed 60, Thu 60, Sat 1/2 LONG 150, Sun 45 (360 min). New 'Elliptical - LONG aerobic' card (hourly 2-3 min breaks, run-style fueling). Step-up conditional on a quiet foot. No strength, swim or routine change. PT sessions mornings / strength afternoons noted. BASE VERIFIED: rev 2.17 asserted from the folder copy. || PREVIOUS: CURRENT REVISION 2.17 (2026-12-16). PT REPORT 16 Dec, SYNC TO run_plan rev 2.31 (no running through at least ~12/27; W12-W14 carry no run). PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT CLEARED: daily exercises kept; elliptical unless painful; lower-body strength with no lunges, no hops, no dynamic loading. CHANGES 12/16-1/3: the three floor & seated PT-hold sessions (12/16, 12/20, 12/23) REMOVED. NEW 'Lower A - strength, moderate (PT-cleared)' on 12/16 and 12/29 (the rev 2.15 moderate card: single-leg loaded calf raise -> two-leg floor raise at bodyweight or a mid-range hold; loaded step-down -> bodyweight low box; Nordic 3 -> 2 sets). 'Lower B - Tendon Isometrics & Lateral Chain (PT-cleared)' on 12/19 and 12/31 (the 12/10 isometric card; the 12/31 HSR + reactive card removed). 'Lower - combined, light (PT-cleared)' restored on 12/23. Lower A Muscular Endurance conversion (12/29) deferred. NEW cross sessions 'Elliptical - easy aerobic (PT-allowed)' (type cross, subtype other): 12/17 20 min, 12/20 30, 12/22 40, 12/24 45, 12/27 50, 12/30 50, 1/2 60. Upper sessions and swims as carded. ROUTINES: the rev 2.16 hold on the Foot & Arch Correctives and the Evening Heel & Tendon Isometrics is LIFTED (day notes). Week notes and weekly_targets W12-W14. W15-W16 remain ON HOLD. BASE VERIFIED: strength rev 2.16, run_plan rev 2.30.3 and the rev 2.15 backup asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.16 (2026-12-13). RUN PLAN REV 2.30-2.30.3 SYNC (12/13 no-go; PT-gated return; no gate in 2026). Athlete report 13 Dec: discomfort/tightness at the inner sole of the right foot and inner lower right calf, minimal swelling at the inner sole (peaked before 12/6), gait affected, hamstrings compensating; PT visit early in the week of 12/14. CHANGES 12/13-12/27: Lower A (12/16), Lower B (12/17) and 'Lower - combined, light' (12/23) REMOVED; new 30-min 'Lower - floor & seated, foot-unloaded (PT hold)' session on Wed 12/16, Sun 12/20 and Wed 12/23 (bridges, side-lying abduction, clamshells, seated knee extension, light hamstring curl, dead bug, knee side plank, short Copenhagen); 12/17 routines only (return-test day). Upper A (12/15, 12/22), Upper B light and the easy TI swims (12/18, 12/26) kept, swim with eased kick. Day notes 12/13-12/27 rewritten to the new run days (Thu 12/17, Sat 12/19 opt, Mon 12/21, Wed 12/23, Fri 12/25, Sun 12/27) with the morning log. ROUTINES ON HOLD by day note (daily_routines block itself unchanged): Foot & Arch Correctives and Evening Heel & Tendon Isometrics skipped; lateral walk and single-leg balance reach skipped. Week notes and weekly_targets W12-W13; W14-W16 marked ON HOLD. The PT's exercises and limits replace these cards when given. BASE VERIFIED: strength rev 2.15 and run_plan rev 2.30.3 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.15 (2026-12-07). RUN PLAN REV 2.27-2.29 SYNC. 2.27, 2.28: no strength change. 2.29 (right-leg tightness reported 12/6: right inner ankle, right calf, outside-bottom of the right heel; Gate D #1 not run 12/7 -> Sun 12/13; W11 run = rest Mon-Wed, flat test run Thu, optional easy Fri, rest Sat, gate Sun; W12 Tue = gate +2 flat recovery run). W11 RE-KEYED, CALF-PROTECTED: Mon 12/7 rest (gate card note removed); Tue 12/8 full rest -> Lower A moderate, calf-protected (loaded straight-knee calf raise -> mid-range isometric 3 x 45 s; step-down bodyweight 2 x 8; 50 min; was MAX loads on Wed 12/9); Wed 12/9 -> Upper A (from Thu); Thu 12/10 -> Lower B isometric version after the test run (soleus HSR -> loaded isometric 4 x 45 s; eversion light; lateral step-down bodyweight 2 x 8; pogo hops removed; 40 min; skip rule tied to the test run; was full Lower B Fri 12/11); Fri 12/11 -> swim 30 min + Upper B light (from Sat 12/12; swim 45 -> 30, carries out); Sat 12/12 -> rest (day before the gate); Sun 12/13 note -> Gate D #1. All FALLBACK (12/8 gate) lines removed. W11 swim_minutes 45 -> 30. W12: Mon 12/14 swim dropped -> gate +1 full rest; Upper A Wed 12/16 -> Tue 12/15 and Lower A (moderate) Tue 12/15 -> Wed 12/16 (no lower loading on gate +2); 12/16 calf raise 4 x 6 heavy -> 3 x 6 moderate, conditional on 0-1 ratings; 12/17 soleus HSR conditional cue + day note; W12 swim target 2/75 -> 1/30. Week notes W10-W12, weekly_targets notes (run mileage 26.9 / 38.4) and meta.notes (rev 2.15 clause; older swim lines marked superseded, not rewritten). W13 on unchanged. Reactive work (pogos) returns by a later revision. NO-GO on 12/13 -> re-plan with the run plan. BASE VERIFIED: strength rev 2.14 and run_plan rev 2.29 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.14 (2026-11-22). RUN PLAN REV 2.26 SYNC (RS 21 Nov, date moves only): Sun 11/22 day note -> rest; Mon 11/23 -> long-run day (Alpine x4), routines only, no swim; Tue 11/24 Lower A REMOVED -> rest day (day after the long run, day before the test; RS: no eccentric load); Wed 11/25 day note -> AeT test #2 AM then travel. LOWER A W9 DROPPED (strength-lane call): no slot after the test clears the rules (11/26 arrival day - no heavy work after an overnight flight; 11/27 Lower B + sprints; 11/28 day before the long run; 11/30 day after it, 12/1 already Lower A). Gap 11/17 -> 12/1 in max strength accepted; Lower B (P1) untouched. W9 strength_sessions 4 -> 3. W17 note reference to W9 reworded. No set, load or exercise change. BASE VERIFIED: strength rev 2.13 and run_plan rev 2.26 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.13 (2026-11-20). RUN PLAN REV 2.20-2.25 SYNC. 2.20: Sat finishers pole-on (now Sun 3/7, Sat 3/13, 3/20) - day_notes note the small upper/trunk load, no session change. 2.21-2.23: no strength change. 2.24 TRAVEL #2 (Raanana 2/24-3/6, gym, pool assumed unavailable): 2/24 mobility session in the morning before the flight; 2/25 arrival day = routines only; light post-effort lower Thu 2/25 -> Fri 2/26; Upper B (light) Fri 2/26 -> Sat 2/27; swims 2/26, 3/1, 3/5 dropped (W22 and W23 swim targets 0); 3/5 Upper B before the evening flight; 3/6 landing day rest; B2B day 1 + finisher notes Sat 3/6 -> Sun 3/7. 2.24 + 2.25 W24: Mon 3/8 Alpine x7 - swim dropped; Tue 3/9 run-plan rest - Upper A moves Wed 3/10 -> Tue 3/9, no lower loading; Lower A Tue 3/9 -> Wed 3/10 with the treadmill climb, eccentric step-down and decline single-leg squat removed (40 -> 30 min; Alpine x7 48 h before, 130-min descent ~14 h after); Thu 3/11 Lower B unchanged plus a quad-soreness skip on the lateral step-down. W24 swim target 1. No other set, load or exercise change. BASE VERIFIED: strength rev 2.12 and run_plan rev 2.25 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.12 (2026-11-19). RUN PLAN REV 2.18 + 2.19 SYNC (Raanana trip 11/25-12/5; Gate D #1 Sun 12/6 -> Mon 12/7 with readiness fallback to Tue 12/8). TRIP (athlete: full gym, no pool): W9 Upper A Wed 11/25 -> Thu 11/26 (travel day), Lower B Thu 11/26 -> Fri 11/27 (not the arrival day), Upper B Fri 11/27 -> Sat 11/28; swims 11/27, 11/30 and 12/4 dropped (W9 and W10 swim targets 0). No set, load or exercise change. GATE: 12/6 rest, no lower 12/6-12/8; 12/8 = gate +1 full rest (no swim) - Upper A moves Tue 12/8 -> Thu 12/10; Lower A stays Wed 12/9 PM after the gate +2 rating. W10 Lower A/B gate-week notes re-keyed to Mon 12/7. FALLBACK (rev 2.19 readiness rule) written as one-line contingencies on 12/7-12/15: 12/9 rest, Lower A Thu 12/10, Upper A Fri 12/11, Lower B Sat 12/12, swim + Upper B Sun 12/13, 12/14 swim dropped (long run), 12/15 Lower A light if needed. BASE VERIFIED: strength rev 2.11 and run_plan rev 2.19.1 asserted from the folder copies. || PREVIOUS: CURRENT REVISION 2.11 (2026-11-19). RUN PLAN REV 2.17.3 SYNC (athlete schedule conflict on Thu 11/19). The descent session moved to Fri 11/20 and fast-feet was dropped; Thu 11/19 = treadmill easy run + flat pick-ups. Strength swaps to match: Lower B (with its post-11/15 gate) moves Thu 11/19 -> Fri 11/20, PM after the descent run; the easy TI swim + Upper B move Fri 11/20 -> Thu 11/19. No set, load or exercise change. Lower-body/eccentric work stays off Sat 11/21 (rest) ahead of the 11/22 long run. BASE VERIFIED: strength rev 2.10 and run_plan rev 2.17.3 asserted from the folder copies. || REVISION 2.10 (2026-11-17). RUN PLAN REV 2.17 SYNC (headlamp resequence; TP note 17 Nov). Wed 11/18: run moves to the evening (headlamp #1, ~17:15) - day_notes now AM Upper A - Pull + evening run; no set or load change. day_notes resynced to run titles: 11/22 'Long run - ALPINE x4 (daylight start)', 1/24 'Long run - PRE-DAWN START + early breakfast'. No session changed. BASE VERIFIED: strength rev 2.9 and run_plan rev 2.17 asserted from the folder copies. || REVISION 2.9 (2026-11-16). RUN PLAN REV 2.14 + 2.15 SYNC (TP notes 14 and 16 Nov; applied after rev 2.8's 2.16 sync, catching up). 2.14 OVERLOOK OFF: Sun 11/15 day_notes carry the new run title (Boat Basin x3 + flat); Tue 11/17 Lower A HOLD kept, reason reworded to 48 h after ~4.5 mi of -6% road descent; Thu 11/19 gate keyed to the post-11/15 Boat Basin read; the 11/17 and 11/19 session notes (Overlook hold / post-Overlook gate) re-keyed to the Boat Basin run, same rules. 2.15 OPTIONAL WEDNESDAY STRIDES (1/27, 2/3, 3/3, 3/10, 3/17): checked - those Wednesdays are Upper A only (no calf, heel or plyometric work), so no conflict; day_notes note the add-on and keep the evening heel isometrics moderate on a strides day. No exercise, set, rep, load, session or date changed. BASE VERIFIED: rev 2.8 asserted from the folder copy. || REVISION 2.8 (2026-11-16). RUN PLAN REV 2.16 SYNC - SATURDAY TREADMILL FINISHERS (RS FR-ai rulings 'Vertical sufficiency' v1 and 'FR-ai gain-ramp conflict' v1; TP note 16 Nov). Sat 3/6, 3/13, 3/20 day_notes: the 30/45/60-min treadmill hike finisher after the medium-long, heel isometrics kept, next-morning heel read, Sunday long run follows. Tue 3/16 day_notes: treadmill climb 75 min (session 100 min), Lower A unchanged. W23-W25 week_notes and meta.notes (heel budget) updated. Checked: no Saturday strength session in W23-W25 (no collision); heel_isometrics_evening is active W1-29 with no W23-25 override, so the RS requirement 'calf isometrics stay in through W25' is already met. No exercise, set, rep, load, session or date changed. (2.14/2.15 applied in rev 2.9.) BASE VERIFIED: rev 2.7 asserted from the folder copy. || REVISION 2.7 (2026-11-14). RUN PLAN REV 2.13 SYNC - POLE-FREE DESCENTS (RS FR-ag; TP note 14 Nov): every training descent is now run without poles, so slightly more eccentric load lands on the quads. Changes: meta priority (3) and W18 week_notes 'pole-assisted' -> 'pole-free' steep pitches; soreness/knee conditionals added (base prescription unchanged) on Tue 11/17 Lower A (Overlook hold), Thu 1/28 and 2/4 Lower B lateral step-down, Tue 3/9 and 3/23 Lower A long-run trims. Pole-specific upper work from W14 unchanged (poles still used on climbs). No sets, reps, loads or dates changed in the base prescription. BASE VERIFIED: rev 2.6 asserted from the folder copy. || REVISION 2.6 (2026-11-06). SINGLE-LEG HOP TEST PASSED (athlete report 11/6): Thu 11/5, pain-free, 11/6 morning read clean at heel, forefoot and lateral ankle. Unlocked: hill sprints (run W7), pogo hops (Lower B W8, still subject to the post-11/15 Overlook read on 11/19), skips/bounds (W15+). Remaining gate on all reactive work: posterior heel <= 1/10. Result recorded on the 11/5 test exercise; W7 note corrected - sprints start Tue 11/10 (run plan), not Friday; meta notes, W6-W8 week_notes and the gated cues updated. Text-only: no exercise, set, load or session count changed. Aligned with run_plan rev 2.12. BASE VERIFIED: strength rev 2.5 asserted from the folder copy. || REVISION 2.5 (2026-11-02). REALIGNED TO run_plan rev 2.8 (RS ruling 'Overlook logistics' v1, 2 Nov; TP note runplan_rev2_8). Overlook is now used once (Sun 11/15 only). (1) Tue 3/9 and Tue 3/23 Lower A: the descent-eccentric trim (eccentric step-down and decline single-leg squat 2 sets each, 40 min) is KEPT and re-keyed - 3/7 is now Alpine x7 (~2,800 ft, pitch ~-8.6%/-11% on the last 3 laps) and 3/21 Febapple x2.6 (~3,100 ft, ~-9..-10% descents, cores to -15%); less steep than Overlook, but equal or greater total descent 48 h before each session. Overlook references removed. (2) day_notes for Sun 3/7 and Sun 3/21 resynced to the new run titles. (3) Sun 11/15 (Overlook intro), Tue 11/17 Lower A hold and Thu 11/19 gate unchanged. No exercise, set, load or session count changed. BASE VERIFIED: strength rev 2.4 and run_plan rev 2.8 asserted from the folder copies. || REVISION 2.4 (2026-10-22). REALIGNED TO run_plan rev 2.4 (venues + Overlook; TP note 'runplan_rev2_4' v1.1). (1) Tue 11/17 Lower A held at the W7 level (11/10: back squat 4x5 heavy, loaded step-down 3x8 moderate) - no planned increase, 48 h after the Overlook intro on Sun 11/15; concentric/isometric work unchanged. (2) Thu 11/19 Lower B gated on the same post-11/15 read as the AM descent session; not clean -> repeat the 11/12 session (no pogo entry, no load increase). (3) Tue 3/9 and Tue 3/23 Lower A: eccentric step-down and decline single-leg squat 3 -> 2 sets each (Overlook blocks on 3/7 and 3/21 supply the eccentric dose); duration 45 -> 40 min. (4) day_notes for 11/15, 11/22, 3/7, 3/21 resynced to the run titles (headlamp #1 now 11/22). No other session changed. BASE VERIFIED: strength rev 2.3 and run_plan rev 2.4 asserted from the folder copies. || CURRENT REVISION 2.3 (2026-10-22). REALIGNED TO run_plan rev 2.3.1 (UA week types from W5; Oracle 50M replaced by the Sun 2/21 long effort; AeT tests 11/24 and 1/19 only). W1-W4 untouched; hop test (Thu 11/5), Gate D runs and race date unchanged. WEEK MAP: W15 Monday swim restored (1/5 test moved); W17 Monday swim removed (rest before AeT #3 1/19), light week kept, Lower A follows the test; W18 rebuilt from Oracle week to a normal ME-conversion loading week (Lower A ME, Upper A pole, Lower B, swim + Upper B, Monday swim); W19 rebuilt from post-Oracle recovery to a loading week at W18 loads; W20 T week kept light; W21 becomes the long-effort week (old Oracle-week logic: light Lower A Tue, light Upper A Wed, isometrics Thu, swim + light Upper B Fri, nothing Sat-Sun; Monday swim returns since the 2/16 test is dropped); W22 uses the post-Oracle template (no Monday swim, light Upper A Tue, mobility Wed, conditional light lower Thu, swim + light Upper B Fri); W24 is now a loading S week - full sessions, 'recovery/light' note retired, swims technique-only 30/30. Specific period now W23-26. RULES ADDED (meta.notes 'REV 2.3 RUN-PLAN INTERACTIONS'): heel budget for the Tuesday treadmill climb (straight-knee calf raise out of Lower A W18-26), reactive trim to low pogos from W18 (Friday hill sprints), bodyweight lateral step-downs after >= 100-min descent Thursdays (W16, 18, 19, 23-25). Evening heel isometrics override moved from W18 to W21. All day_notes W5-W29 regenerated from the run plan (Friday is now a run day every week). weekly_targets strength/swim counts re-derived. No schema change (1.7, valid against master schema v1.8). || REVISION 2.2 (2026-09-30). SWIMMING ADDED (athlete): 42 easy Total Immersion sessions, Monday + Friday, ramped in from 1/week (W2-5) to 2/week (W6+), 20-50 min, as type cross / subtype swim (schema 1.4 -> 1.7, master_schema_v6). weekly_targets gains swim_sessions and swim_minutes (derived). No strength session, exercise or load touched; strength_sessions counts unchanged. || CURRENT REVISION 2.1 (2026-09-30). ATHLETE STANDARD: 2 upper sessions every week. Upper B ADDED to the 16 weeks that had one upper session (W1, 2, 6, 9, 10, 11, 12, 13, 17, 18, 19, 20, 24, 26, 27, 28; light version where the week is recovery/gate/race/taper) and one light Upper A added in race week W29. Upper B content gains scapular push-up, band face pull and band external rotation in every week (shoulder health). No lower session, run-plan day or load outside Upper B touched. Week notes stating session counts updated. || CURRENT REVISION 2.0 (2026-09-30). NEW CYCLE - Tuscany Crossing 103K; replaces the Vermont block (rev 1.4) wholesale. Routines: tendon_isometrics_evening REPLACED by heel_isometrics_evening (FR-x); daily_mobility ADDED; the other three carried, active 1-29. Protocols carried with heel-safe cues. No schema change (session/exercise fields as before). Companion: run_plan rev 2.0 - every strength day was generated against the run plan's day map."
   },
   "daily_routines": [
     {
@@ -108,37 +108,113 @@
     },
     {
       "id": "shoulder_maintenance",
-      "title": "Shoulder & Scapular Maintenance",
-      "timing": "morning",
-      "duration_min": 5,
+      "title": "Shoulder Routine - bands (daily, 7x/week)",
+      "timing": "anytime",
+      "duration_min": 15,
       "active_weeks": "1-29",
       "exercises": [
         {
-          "name": "Band pull-aparts",
+          "name": "Shoulder flexion with serratus activation (band)",
           "category": "corrective",
-          "sets": 2,
-          "reps": 15,
+          "sets": 3,
+          "reps": 10,
+          "load": "light",
           "side": "both",
-          "cue": "Squeeze shoulder blades; no shrug."
+          "cue": "Loop band around the wrists, palms in, elbows bent 90. Press the hands out to shoulder width, lift overhead, lower. Keep the elbows bent, the back straight and tension in the band."
         },
         {
-          "name": "Band external rotation",
+          "name": "Scapular clock in plank (band around wrists)",
           "category": "corrective",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 5,
+          "load": "light",
           "side": "alternating",
-          "cue": "Elbow pinned to ribs. Left shoulder priority."
+          "cue": "Plank, elbows straight. One hand taps up-and-out, returns; out to the side, returns; down-and-out, returns = 1 rep. Back straight.",
+          "notes": "If the right foot complains in the plank, put the knees down."
         },
         {
-          "name": "Scapular wall slides",
-          "category": "mobility",
-          "sets": 2,
-          "reps": 8,
-          "side": "both",
-          "cue": "Forearms on wall, slide up without ribs flaring."
+          "name": "Single-arm external rotation in abduction (anchored band)",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 10,
+          "load": "light",
+          "side": "alternating",
+          "cue": "Stand with the arm out to the side, elbow bent 90, palm to the floor. Rotate up until the palm faces forward, hold. Do not let the elbow drop; gentle chin tuck."
+        },
+        {
+          "name": "Shoulder PNF D2 (band under the opposite foot)",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 10,
+          "load": "light",
+          "side": "alternating",
+          "cue": "Start with the arm crossed in front, thumb down. Raise diagonally overhead, turning the thumb up; reverse slowly. Elbow straight, no shrug, no low-back arch."
         }
       ],
-      "notes": "Left-shoulder maintenance; matters more from January with ~37 mi of race poling ahead."
+      "phase_overrides": [
+        {
+          "weeks": "29",
+          "modification": "Monday-Wednesday only, then stop.",
+          "reason": "Race week."
+        }
+      ],
+      "notes": "Every day. From Arnon's Shoulder Routine sheet (18 Dec 2026), which replaces the old pull-apart / external-rotation / wall-slide routine. Goes with the 5x/week ball-and-weights routine."
+    },
+    {
+      "id": "shoulder_ball_weights",
+      "title": "Shoulder Routine - ball & weights (5 days a week)",
+      "timing": "anytime",
+      "duration_min": 15,
+      "active_weeks": "1-29",
+      "exercises": [
+        {
+          "name": "Prone lower trapezius raise on Swiss ball (Y)",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 12,
+          "load": "light",
+          "side": "both",
+          "cue": "START 3 LB. Chest on the ball. Raise both arms diagonally into a Y, elbows straight, thumbs up; lower. Back straight, no shrug.",
+          "progression_note": "Increase the weight as tolerated."
+        },
+        {
+          "name": "Prone middle trapezius raise on Swiss ball, legs straight (T)",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 12,
+          "load": "light",
+          "side": "both",
+          "cue": "START 4 LB. Chest on the ball, legs straight. Raise both arms out to the sides, elbows straight, thumbs up; lower. Back straight, no shrug.",
+          "progression_note": "Increase the weight as tolerated."
+        },
+        {
+          "name": "Prone shoulder extension on Swiss ball",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 12,
+          "load": "light",
+          "side": "both",
+          "cue": "START 4 LB. Chest on the ball. Raise both arms straight back as far as is comfortable; lower. Squeeze the shoulder blades together, back straight.",
+          "progression_note": "Increase the weight as tolerated."
+        },
+        {
+          "name": "External rotation with scapular retraction (band)",
+          "category": "corrective",
+          "sets": 3,
+          "reps": 12,
+          "load": "light",
+          "side": "both",
+          "cue": "Stand, band in both hands, elbows bent 90, palms up. Rotate the forearms out while pinching the shoulder blades down and back; pause; return. Keep the elbow bend, no shrug."
+        }
+      ],
+      "phase_overrides": [
+        {
+          "weeks": "29",
+          "modification": "Skip this week.",
+          "reason": "Race week: the band routine is enough."
+        }
+      ],
+      "notes": "5 DAYS A WEEK: the app shows it every day, so skip it on the two upper-body days (Upper A and Upper B). Those are the suggested days off; any two days work. From Arnon's Shoulder Routine sheet (18 Dec 2026)."
     },
     {
       "id": "heel_isometrics_evening",
@@ -4246,11 +4322,11 @@
       "phase": "Base",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 1,
-        "swim_minutes": 30,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "PT block - no running (run plan rev 2.31). Elliptical 150 min carded this week (plus the 40 + 60 min already done), outside the run ramp. COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. P1 work this block = the PT's home exercises, the heel isometrics and the foot correctives: two misses in a week = message the coach. Log elliptical minutes and average HR."
       },
-      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: Lower A moderate Wed, elliptical test Thu (20 min), swim + Upper B Fri, Lower B isometrics Sat, elliptical Sun (30 min). REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
+      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: Lower A moderate Wed, elliptical test Thu (20 min), Upper B Fri, Lower B isometrics Sat, elliptical Sun (30 min). REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
       "days": [
         {
           "date": "2026-12-14",
@@ -4436,16 +4512,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -4513,7 +4579,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "REV 2.17: no running (PT). Easy TI swim (30 min), then Upper B light. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
+          "day_notes": "REV 2.17: no running (PT). Upper B light. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
         },
         {
           "date": "2026-12-19",
@@ -4620,11 +4686,11 @@
       "phase": "Base",
       "weekly_targets": {
         "strength_sessions": 3,
-        "swim_sessions": 1,
-        "swim_minutes": 45,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "PT block - no running (run plan rev 2.31). Elliptical 300 min carded this week, outside the run ramp. COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. P1 work this block = the PT's home exercises, the heel isometrics and the foot correctives: two misses in a week = message the coach. Log elliptical minutes and average HR."
       },
-      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: elliptical Tue 40 / Thu 45 / Sun 50 min, Upper A Tue, Lower combined light Wed, swim + Upper B Sat; Mon and Fri rest. REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
+      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: elliptical Tue 40 / Thu 45 / Sun 50 min, Upper A Tue, Lower combined light Wed, Upper B Sat; Mon and Fri rest. REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
       "days": [
         {
           "date": "2026-12-21",
@@ -4821,16 +4887,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -4898,7 +4954,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "REV 2.17: no running (PT). Easy TI swim (45 min) first, Upper B light later. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
+          "day_notes": "REV 2.17: no running (PT). Upper B light. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
         },
         {
           "date": "2026-12-27",
@@ -4926,11 +4982,11 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 90,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "PT block - no running (run plan rev 2.31). Elliptical 360 min carded this week, outside the run ramp. COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. P1 work this block = the PT's home exercises, the heel isometrics and the foot correctives: two misses in a week = message the coach. Log elliptical minutes and average HR."
       },
-      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: swim Mon, Lower A moderate Tue, elliptical 50 + Upper A Wed, Lower B isometrics Thu, swim + Upper B Fri, elliptical 60 Sat, rest Sun. Muscular-endurance conversion, reactive work and hops wait for the PT. Orthopedist ~12/30. REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
+      "week_notes": "REV 2.17 (supersedes earlier notes; run plan rev 2.31): NO RUNNING - PT RULING. PT 16 Dec: most likely POSTERIOR TIBIAL TENDONITIS from overuse, no tear suspected; orthopedist follow-up in ~2 weeks (ultrasound or MRI if needed); PT sessions twice a week + home exercises. PT cleared: daily foot and isometric exercises (kept), elliptical unless painful, lower-body strength (quads, glutes, calf) - NO lunges (split stance fine), NO hops, NO dynamic loading. Insoles + ankle-brace sock during workouts. The PT's home exercises and the two weekly PT sessions come first: on a PT-session day, do the carded lower session at least 4 h apart or move it a day - tell TP which days the PT sessions are. This week: Lower A moderate Tue, elliptical 50 + Upper A Wed, Lower B isometrics Thu, Upper B Fri, elliptical 60 Sat, rest Sun. Muscular-endurance conversion, reactive work and hops wait for the PT. Orthopedist ~12/30. REV 2.18 (16 Dec): elliptical volume raised - the athlete has already done 40- and 60-min sessions this week without a card. TARGET: about 4 h this week, 5 h next, 6 h the week of 12/28, mostly 45-75 min in Zone 1-2 plus one LONG session a week (90 -> 120 -> 150 min) with 2-3 min breaks each hour. Step up only if the foot was quiet during, that evening and next morning after the previous session; otherwise repeat the last clean duration and tell TP and the PT. PT sessions are in the mornings, strength in the afternoons. Tell the PT the weekly hours.",
       "days": [
         {
           "date": "2026-12-28",
@@ -4946,19 +5002,9 @@
               "intensity": "easy",
               "key_cue": "PT 16 Dec: allowed unless there is pain or discomfort. WHOLE FOOT FLAT on the pedal - do not rise onto the toes or let the heel lift. Low ramp, light-to-moderate resistance. Easy aerobic: HR under 147, mostly well under; go by breathing too (HR reads low on the elliptical). Insoles and ankle-brace sock on. STOP if you catch yourself shifting weight or correcting, or at any pain. Check the foot during, that evening and next morning; if all three are quiet, the next session steps up as carded - if not, repeat or shorten and tell TP.",
               "notes": "Cross-training: holds aerobic fitness while running is off. NOT counted in run mileage, vertical or the ramp. LOG minutes and average HR - Race Strategy reads them. It does not maintain impact or descent tolerance."
-            },
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
             }
           ],
-          "day_notes": "REV 2.17: no running (PT). Easy TI swim only - no lift. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). REV 2.18: Elliptical 45 min, Zone 1-2 (AM, or 4+ h from any lower session)."
+          "day_notes": "REV 2.17: no running (PT). Elliptical only - no lift. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). REV 2.18: Elliptical 45 min, Zone 1-2 (AM, or 4+ h from any lower session)."
         },
         {
           "date": "2026-12-29",
@@ -5228,16 +5274,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -5322,7 +5358,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "REV 2.17: no running (PT). Easy TI swim, then Upper B. Skip the loaded carries if the foot complains under load. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
+          "day_notes": "REV 2.17: no running (PT). Upper B. Skip the loaded carries if the foot complains under load. ROUTINES RESTORED (PT 16 Dec): morning Foot & Arch Correctives, Hip & Lateral-Chain Activation and the Evening Heel & Tendon Isometrics all back in full, pain-free; plus the PT's home exercises. Morning log (sites + swelling). "
         },
         {
           "date": "2027-01-02",
@@ -5368,29 +5404,18 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 90,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 4 - Build I (run week: UA B, 46.5 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "UA B week (B2B). ME conversion. Reactive layer progresses pogo -> skipping/bounds (gated). Monday swim returns (AeT test moved to 1/19). REV 2.16 - ON HOLD: the run plan is being re-cut from 12/28 after the PT visit (run plan rev 2.30.x); this week's strength cards follow that re-cut and the PT's limits. Do not load calf, foot or reactive work from these cards until then.",
+      "week_notes": "UA B week (B2B). ME conversion. Reactive layer progresses pogo -> skipping/bounds (gated). REV 2.16 - ON HOLD: the run plan is being re-cut from 12/28 after the PT visit (run plan rev 2.30.x); this week's strength cards follow that re-cut and the PT's limits. Do not load calf, foot or reactive work from these cards until then.",
       "days": [
         {
           "date": "2027-01-04",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run.",
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ]
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-01-05",
@@ -5648,16 +5673,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -5742,7 +5757,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (45 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-01-09",
@@ -5766,8 +5781,8 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 95,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 4 - Build I (run week: UA B, 49.5 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA B week (B2B) - Build I peak. ME conversion. Thursday descent is 101 min: Lower B's lateral step-down at bodyweight. REV 2.16 - ON HOLD: the run plan is being re-cut from 12/28 after the PT visit (run plan rev 2.30.x); this week's strength cards follow that re-cut and the PT's limits. Do not load calf, foot or reactive work from these cards until then.",
@@ -5776,19 +5791,8 @@
           "date": "2027-01-11",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-01-12",
@@ -6046,16 +6050,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 50,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -6140,7 +6134,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (50 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-01-16",
@@ -6164,17 +6158,17 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 1,
-        "swim_minutes": 45,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 4 - Build I (run week: UA R, 27.0 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "UA R week (-45% miles) + AeT retest #3 Tuesday 1/19 (moved from 1/5). Light versions; Lower A follows the test (as planned at test #1). No swim Monday (identical test inputs).",
+      "week_notes": "UA R week (-45% miles) + AeT retest #3 Tuesday 1/19 (moved from 1/5). Light versions; Lower A follows the test (as planned at test #1). Rest Monday (identical test inputs).",
       "days": [
         {
           "date": "2027-01-18",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "No swim: rest before AeT retest #3 (identical test inputs).",
+          "day_notes": "Rest before AeT retest #3 (identical test inputs).",
           "rest_day": true
         },
         {
@@ -6433,16 +6427,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -6510,7 +6494,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light) + easy TI swim (45 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light). Run first, 4+ h gap."
         },
         {
           "date": "2027-01-23",
@@ -6534,8 +6518,8 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 90,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 5 - Build II (run week: UA B, 52.6 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA B loading week (52.6 mi, back-to-back weekend, G1 shoe gate Sunday). Normal ME-conversion week. THREE NEW RUN PATTERNS meet the lifting here: (1) Tuesday climbing moves to a continuous treadmill block - Lower A loses its straight-knee calf raise (heel budget); (2) hill sprints move to Friday - Thursday's reactive layer drops to low pogos, no skips/bounds; (3) Thursday descent is 101 min with pole-free steep pitches (run plan rev 2.13) - Lower B's lateral step-down goes to bodyweight, and comes out entirely if the AM pitches left the quads or knee talking.",
@@ -6544,19 +6528,8 @@
           "date": "2027-01-25",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-01-26",
@@ -6802,18 +6775,8 @@
           "date": "2027-01-29",
           "day_of_week": "Friday",
           "flex": false,
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (45 min) before the lift. Order: run, swim, then the lift.",
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap.",
           "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
             {
               "type": "strength",
               "subtype": "upper",
@@ -6922,8 +6885,8 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 95,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 5 - Build II (run week: UA B, 55.7 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA B loading week (55.7 mi, back-to-back) - the biggest week before the long effort. ME conversion held at W18 loads (no added sets). Same heel-budget, reactive-trim and long-descent rules as W18. Last heavy lower week until W23.",
@@ -6932,19 +6895,8 @@
           "date": "2027-02-01",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run.",
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 45,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ]
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-02-02",
@@ -7192,16 +7144,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 50,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -7286,7 +7228,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (50 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-02-06",
@@ -7310,8 +7252,8 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 80,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 5 - Build II (run week: UA T, 35.2 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA T week before the long effort (-37% miles, single long run). Light Lower A/B, full Upper A. Last loaded lower session of the block is Thursday 2/11 - ten days out from the long effort.",
@@ -7320,19 +7262,8 @@
           "date": "2027-02-08",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 40,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-02-09",
@@ -7580,16 +7511,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 40,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -7674,7 +7595,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (40 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-02-13",
@@ -7698,29 +7619,18 @@
       "phase": "Build",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 70,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 5 - Build II (run week: UA G, 53.1 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "LONG-EFFORT WEEK (UA G-class, replaces the Oracle race week). Sunday 2/21 = 35-40 mi / 8-10 h, 05:00 start. Light early: light Lower A Tuesday, light Upper A Wednesday, isometrics only Thursday, light Upper B Friday (no carries). Nothing heavy for the legs after Wednesday; nothing at all Saturday-Sunday. Evening heel isometrics Monday-Wednesday only. The 2/16 AeT test is dropped, so Monday's swim returns.",
+      "week_notes": "LONG-EFFORT WEEK (UA G-class, replaces the Oracle race week). Sunday 2/21 = 35-40 mi / 8-10 h, 05:00 start. Light early: light Lower A Tuesday, light Upper A Wednesday, isometrics only Thursday, light Upper B Friday (no carries). Nothing heavy for the legs after Wednesday; nothing at all Saturday-Sunday. Evening heel isometrics Monday-Wednesday only.",
       "days": [
         {
           "date": "2027-02-15",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run.",
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 40,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ]
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-02-16",
@@ -7918,16 +7828,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -7995,7 +7895,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "No run today. Easy TI swim (30 min) first, Upper B - Push + Shoulder Health (light) later."
+          "day_notes": "No run today. Upper B - Push + Shoulder Health (light) only."
         },
         {
           "date": "2027-02-20",
@@ -8023,13 +7923,13 @@
         "swim_minutes": 0,
         "notes": "Block 5 - Build II (run week: UA R, 25.0 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "UA R week after the long effort (-55% miles; walk Tuesday, no fast work). Post-effort template: light Upper A Tuesday, mobility & isometrics Wednesday (morning, before the flight), ONE light lower Friday 2/26 only if clean, light Upper B Saturday 2/27. No swim Monday (effort +1). Specific maintenance starts W23. REV 2.13 TRAVEL: Raanana 2/24-3/6 (gym with treadmill). Pool assumed unavailable, as in November - swims dropped 2/26, 3/1 and 3/5.",
+      "week_notes": "UA R week after the long effort (-55% miles; walk Tuesday, no fast work). Post-effort template: light Upper A Tuesday, mobility & isometrics Wednesday (morning, before the flight), ONE light lower Friday 2/26 only if clean, light Upper B Saturday 2/27. Rest Monday (effort +1). Specific maintenance starts W23. REV 2.13 TRAVEL: Raanana 2/24-3/6 (gym with treadmill).",
       "days": [
         {
           "date": "2027-02-22",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "No swim: long effort +1 - full rest.",
+          "day_notes": "Long effort +1 - full rest.",
           "rest_day": true
         },
         {
@@ -8254,7 +8154,7 @@
               "warmup_protocol": "pre_lower"
             }
           ],
-          "day_notes": "DOUBLE DAY - AM Aerobic run (Z1-2, at or below AeT) + PM Lower - combined, light (post-effort, conditional; moved from Thu 2/25). Run first, 4+ h gap. No swim (no pool in Raanana)."
+          "day_notes": "DOUBLE DAY - AM Aerobic run (Z1-2, at or below AeT) + PM Lower - combined, light (post-effort, conditional; moved from Thu 2/25). Run first, 4+ h gap."
         },
         {
           "date": "2027-02-27",
@@ -8350,13 +8250,13 @@
         "swim_minutes": 0,
         "notes": "Block 6 - Tuscany-specific / Peak (run week: UA S, 58.0 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "SPECIFIC PERIOD opens (W23-26): maintenance loads, eccentric descent emphasis on Tuesday (the treadmill day has no descent), pole endurance. UA S week, back-to-back peak. The mountain now supplies the ME. If the age-50 recovery criteria fire, run Upper B light first. REV 2.13 (run plan rev 2.24): 3/1-3/5 in Raanana (no swims); Sat 3/6 lands - rest. B2B day 1 + the 30-min treadmill hike finisher (pole-on, run plan rev 2.20) moves to Sun 3/7 - posterior-heel load; heel isometrics stay in every evening, no strength added Sunday. Alpine x7 is Mon 3/8 (W24).",
+      "week_notes": "SPECIFIC PERIOD opens (W23-26): maintenance loads, eccentric descent emphasis on Tuesday (the treadmill day has no descent), pole endurance. UA S week, back-to-back peak. The mountain now supplies the ME. If the age-50 recovery criteria fire, run Upper B light first. REV 2.13 (run plan rev 2.24): 3/1-3/5 in Raanana; Sat 3/6 lands - rest. B2B day 1 + the 30-min treadmill hike finisher (pole-on, run plan rev 2.20) moves to Sun 3/7 - posterior-heel load; heel isometrics stay in every evening, no strength added Sunday. Alpine x7 is Mon 3/8 (W24).",
       "days": [
         {
           "date": "2027-03-01",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "Rest (Raanana - no pool, so the Monday swim is dropped as in November). Routines only; the day after the 2/28 long run.",
+          "day_notes": "Rest (Raanana). Routines only; the day after the 2/28 long run.",
           "rest_day": true
         },
         {
@@ -8678,7 +8578,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries, before leaving for the airport (overnight flight home). No swim (no pool). If the departure squeezes the gap, run the light version (2 sets, no carries)."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries, before leaving for the airport (overnight flight home). If the departure squeezes the gap, run the light version (2 sets, no carries)."
         },
         {
           "date": "2027-03-06",
@@ -8702,17 +8602,17 @@
       "phase": "Peak",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 1,
-        "swim_minutes": 30,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 6 - Tuscany-specific / Peak (run week: UA S, 61.3 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "UA S week (61.3 mi, back-to-back) - now a LOADING week, so full specific-maintenance sessions (the old 'recovery, light versions' note is retired). Thursday descent reaches 130 min / 2 x 2.5 mi sustained: Lower B's lateral step-down at bodyweight. Swims technique-only (peak run week). REV 2.8: Saturday 3/13 treadmill finisher 45 min - same heel rules; heel isometrics stay in. REV 2.13 (run plan rev 2.24/2.25): Mon 3/8 Alpine x7 (no swim); Tue 3/9 run-plan rest - Upper A only, no lower loading; Wed 3/10 treadmill climb + Lower A without the descent eccentrics (Alpine x7 48 h before, the descent session the next morning); Thu 3/11 descent + Lower B. One swim (Fri 3/12).",
+      "week_notes": "UA S week (61.3 mi, back-to-back) - now a LOADING week, so full specific-maintenance sessions (the old 'recovery, light versions' note is retired). Thursday descent reaches 130 min / 2 x 2.5 mi sustained: Lower B's lateral step-down at bodyweight. REV 2.8: Saturday 3/13 treadmill finisher 45 min - same heel rules; heel isometrics stay in. REV 2.13 (run plan rev 2.24/2.25): Mon 3/8 Alpine x7; Tue 3/9 run-plan rest - Upper A only, no lower loading; Wed 3/10 treadmill climb + Lower A without the descent eccentrics (Alpine x7 48 h before, the descent session the next morning); Thu 3/11 descent + Lower B.",
       "days": [
         {
           "date": "2027-03-08",
           "day_of_week": "Monday",
           "flex": false,
-          "day_notes": "Routines only - no strength, no swim. Run plan: Long run - ALPINE x7 (late steep-descent block #1, B2B day 2; ~2,800 ft of descent, pitch on the last 3 laps), moved from Sun 3/7 (rev 2.24). Evening heel isometrics as normal.",
+          "day_notes": "Routines only - no strength. Run plan: Long run - ALPINE x7 (late steep-descent block #1, B2B day 2; ~2,800 ft of descent, pitch on the last 3 laps), moved from Sun 3/7 (rev 2.24). Evening heel isometrics as normal.",
           "rest_day": true
         },
         {
@@ -8791,7 +8691,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "Rest day in the run plan (the day after Alpine x7, rev 2.25) - Upper A - Pull + Pole-Specific only, any time of day. No lower-body loading: no step-downs, hops or loaded calf work; evening heel isometrics as normal. No swim. Morning read (heel, lateral ankles, knees) feeds the 3/11 check."
+          "day_notes": "Rest day in the run plan (the day after Alpine x7, rev 2.25) - Upper A - Pull + Pole-Specific only, any time of day. No lower-body loading: no step-downs, hops or loaded calf work; evening heel isometrics as normal. Morning read (heel, lateral ankles, knees) feeds the 3/11 check."
         },
         {
           "date": "2027-03-10",
@@ -8930,16 +8830,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "PEAK RUN WEEK - TECHNIQUE ONLY: drills + a few easy lengths. Nothing that feels like training. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -9024,7 +8914,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (30 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-03-13",
@@ -9048,8 +8938,8 @@
       "phase": "Peak",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 60,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 6 - Tuscany-specific / Peak (run week: UA S, 63.1 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA S week - LAST BIG WEEK (cycle peak, 63.1 mi). Specific maintenance; same heel-budget, reactive-trim and long-descent rules. If the age-50 recovery criteria fire, Upper B light first, then Lower A load down - never skip Lower B tendon work. REV 2.8: Saturday 3/20 treadmill finisher 60 min, and Tuesday 3/16 treadmill climb 75 min (session 100 min) - both posterior-heel load. Heel isometrics stay in through W25; Lower A unchanged.",
@@ -9058,19 +8948,8 @@
           "date": "2027-03-15",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "PEAK RUN WEEK - TECHNIQUE ONLY: drills + a few easy lengths. Nothing that feels like training. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-03-16",
@@ -9307,16 +9186,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "PEAK RUN WEEK - TECHNIQUE ONLY: drills + a few easy lengths. Nothing that feels like training. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -9401,7 +9270,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (30 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-03-20",
@@ -9425,8 +9294,8 @@
       "phase": "Peak",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 80,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 7 - Taper and race (run week: UA T, 43.2 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA T week 1 of 3 (-32% miles). Cut week: Lower A at maintenance, Lower B light.",
@@ -9435,19 +9304,8 @@
           "date": "2027-03-22",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 40,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-03-23",
@@ -9684,16 +9542,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 40,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health + Carries",
@@ -9778,7 +9626,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries + easy TI swim (40 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health + Carries. Run first, 4+ h gap."
         },
         {
           "date": "2027-03-27",
@@ -9802,8 +9650,8 @@
       "phase": "Taper_1",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 60,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 7 - Taper and race (run week: UA T, 35.6 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA T week 2 of 3. TAPER 1: maintenance squat/step-up, isometric tendon session.",
@@ -9812,19 +9660,8 @@
           "date": "2027-03-29",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-03-30",
@@ -10022,16 +9859,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -10099,7 +9926,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light) + easy TI swim (30 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light). Run first, 4+ h gap."
         },
         {
           "date": "2027-04-03",
@@ -10123,8 +9950,8 @@
       "phase": "Taper_2",
       "weekly_targets": {
         "strength_sessions": 4,
-        "swim_sessions": 2,
-        "swim_minutes": 50,
+        "swim_sessions": 0,
+        "swim_minutes": 0,
         "notes": "Block 7 - Taper and race (run week: UA T, 24.5 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
       "week_notes": "UA T week 3 of 3. TAPER 2: light, isometric.",
@@ -10133,19 +9960,8 @@
           "date": "2027-04-05",
           "day_of_week": "Monday",
           "flex": false,
-          "sessions": [
-            {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim - active recovery",
-              "duration_min": 30,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Monday: the day after the long run - restorative only. "
-            }
-          ],
-          "day_notes": "Easy TI swim only - no run, no lift. Active recovery the day after the long run."
+          "rest_day": true,
+          "day_notes": "Rest day - no run, no lift, routines only. Recovery the day after the long run."
         },
         {
           "date": "2027-04-06",
@@ -10333,16 +10149,6 @@
           "flex": false,
           "sessions": [
             {
-              "type": "cross",
-              "subtype": "swim",
-              "method": "Total Immersion",
-              "title": "Easy TI swim",
-              "duration_min": 20,
-              "intensity": "easy",
-              "key_cue": "DRILLS + CONTINUOUS EASY SWIMMING: ~10 min drills, then 200-400 m continuous at an easy, even SPL; bilateral breathing. EFFORT 3-4/10 throughout; if breathing gets ragged, go back to drills. HR is NOT capped: swim HR runs well below running HR at the same effort, so the running AeT cap does not apply - go by feel. SHOULDER RULE: stop at the first pinch at the front or top of the shoulder (left is the priority side); no paddles; hands enter wide ('railroad tracks'), never crossing the midline. KICK: relaxed 2-beat; ease it off if the calf or posterior heel tightens; no breaststroke kick (knees). Gentle wall push-offs.",
-              "notes": "Cross-training (athlete, rev 2.2): general aerobic + upper-body work, light on the legs. NOT counted in run mileage, vertical or the ramp guard; counted in weekly hours. If the left shoulder reacts, swimming is dropped BEFORE Upper A (Upper A's cuff work is the protective part). Swim first, Upper B later (Upper B is push, so it complements the swim's pull). "
-            },
-            {
               "type": "strength",
               "subtype": "upper",
               "title": "Upper B - Push + Shoulder Health (light)",
@@ -10410,7 +10216,7 @@
               "warmup_protocol": "pre_upper"
             }
           ],
-          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light) + easy TI swim (20 min) before the lift. Order: run, swim, then the lift."
+          "day_notes": "AM Fast-feet run - pick-ups, downhill pick-ups, sprints + PM Upper B - Push + Shoulder Health (light). Run first, 4+ h gap."
         },
         {
           "date": "2027-04-10",
@@ -10438,7 +10244,7 @@
         "swim_minutes": 0,
         "notes": "Block 7 - Taper and race (run week: UA G, 9.0 mi). COMPLIANCE CHECK (Sunday evening): mark every named session and every daily-routine day done/missed. Two misses of P1 work (Lower B, heel isometrics, foot correctives) in a week = message the coach."
       },
-      "week_notes": "UA G - RACE WEEK: Monday isometrics; one light upper Tuesday before the flight. Shoulder routine daily through Wednesday.",
+      "week_notes": "UA G - RACE WEEK: Monday isometrics; one light upper Tuesday before the flight. Daily shoulder band routine through Wednesday; no ball-and-weights routine this week.",
       "days": [
         {
           "date": "2027-04-12",
