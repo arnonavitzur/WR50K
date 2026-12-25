@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T00:39:01.724Z",
+  "generated_at": "2026-12-25T19:20:47.219Z",
   "parser_version": "10.2",
   "gap_model": "minetti",
   "source_folder": "~/Google Drive/Health/Garmin",
@@ -86,6 +86,7 @@
     {"id":"25428921036","file":"20261217_25428921036.fit","sport":"fitness_equipment","sub_sport":"elliptical"},
     {"id":"25437253191","file":"20261218_25437253191.fit","sport":"fitness_equipment","sub_sport":"elliptical"},
     {"id":"25448371386","file":"20261219_25448371386.fit","sport":"fitness_equipment","sub_sport":"elliptical"},
-    {"id":"25448494395","file":"20261219_25448494395.fit","sport":"training","sub_sport":"strength_training"}
+    {"id":"25448494395","file":"20261219_25448494395.fit","sport":"training","sub_sport":"strength_training"},
+    {"id":"25504281496","file":"20261225_25504281496.fit","sport":"walking","sub_sport":"generic"}
   ]
 }
